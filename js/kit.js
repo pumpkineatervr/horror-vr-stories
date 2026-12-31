@@ -80,8 +80,9 @@ export const lathe = (pts, seg = 20) => new THREE.LatheGeometry(pts.map(([x, y])
 // ---- 3D models -------------------------------------------------------------
 // A world lists its files as models: { name: 'stories/<slug>/models/file.glb' }. They load while the
 // story opens; k.model(name, place) then sets down a copy, or returns null if the file isn't there.
-const models = new Map();
+const models = new Map(); let mine = new Set(); // only the open story's names are used
 export async function loadModels(list = {}) {
+  mine = new Set(Object.keys(list));
   const todo = Object.entries(list).filter(([n]) => !models.has(n)); if (!todo.length) return;
   const { GLTFLoader } = await import('../vendor/three/loaders/GLTFLoader.js'), loader = new GLTFLoader();
   await Promise.all(todo.map(([n, url]) => loader.loadAsync(url).then((g) => models.set(n, g.scene), (e) => console.warn('model', url, e.message))));
@@ -111,8 +112,9 @@ export class Kit {
   // A wall-like shape with a hole, pushed out to a thickness.
   slab(m, shape, d, o) { const g = new THREE.ExtrudeGeometry(shape, { depth: d, bevelEnabled: false, curveSegments: 14 }); g.translate(0, 0, -d / 2); return this.put(m, g, o); }
   mesh(geo, material, x = 0, y = 0, z = 0, ry = 0) { const m = new THREE.Mesh(geo, material); m.applyMatrix4(M.compose(P.set(x, y, z), Q.setFromEuler(EU.set(0, ry, 0)), S.set(1, 1, 1)).premultiply(this.base)); this.group.add(m); this.own.push(geo, material); return m; }
+  has(name) { return mine.has(name) && models.has(name); }
   // Returns the copy, so a caller can move its named parts. Copies share geometry and textures, so they aren't disposed here.
-  model(name, { x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, s = 1 } = {}) { const src = models.get(name); if (!src) return null; const m = src.clone(true), g = new THREE.Group(); g.add(m); g.applyMatrix4(M.compose(P.set(x, y, z), Q.setFromEuler(EU.set(rx, ry, rz)), S.set(s, s, s)).premultiply(this.base)); this.group.add(g); return m; }
+  model(name, { x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, s = 1 } = {}) { if (!this.has(name)) return null; const src = models.get(name); const m = src.clone(true), g = new THREE.Group(); g.add(m); g.applyMatrix4(M.compose(P.set(x, y, z), Q.setFromEuler(EU.set(rx, ry, rz)), S.set(s, s, s)).premultiply(this.base)); this.group.add(g); return m; }
   world(x, y, z) { return new THREE.Vector3(x, y, z).applyMatrix4(this.base); }
   light(x, y, z, color, power = 6, dist = 9, flicker = 0) { const p = this.world(x, y, z); this.lights.push({ p, color: new THREE.Color(color), power, dist, flicker }); return this; }
   glow(x, y, z, color, size = 1, opacity = 0.7, fog = true) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), color, blending: THREE.AdditiveBlending, depthWrite: false, opacity, fog, transparent: true, toneMapped: false })); s.position.copy(this.world(x, y, z)); s.scale.setScalar(size); this.group.add(s); this.own.push(s.material); return s; }
