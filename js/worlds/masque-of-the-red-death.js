@@ -32,6 +32,9 @@ const shade = (k, x, z, w, d = w, ry = 0) => gather(k, 'shade', film(blot(), '#f
 
 // A group that can move on its own, built with the same tools and cleared with its room.
 function part(k, x, z, ry, fn) { const s = new Kit(k.r); fn(s); flush(s); s.finish(); s.group.position.set(x, 0, z); s.group.rotation.y = ry; k.group.add(s.group); k.own.push(s); for (const l of s.lights) { l.p.applyMatrix4(s.group.updateMatrix() || s.group.matrix); k.lights.push(l); } k.anims.push(...s.anims); return s.group; }
+// Detailed models close by, and the simple shape in their place farther off.
+function nearFar(k, close, far, d = 13) { const lod = new THREE.LOD(), a = new THREE.Group(); for (const m of close) { const g = m.parent; g.removeFromParent(); a.add(g); } lod.addLevel(a, 0); let b = new THREE.Object3D(); if (far) { const s = new Kit(k.r); s.base.copy(k.base); far(s); flush(s); s.finish(); k.own.push(s); b = s.group; } lod.addLevel(b, d, 0.05); k.group.add(lod); }
+function guest(k, name, at, simple) { const m = k.model(name, at), look = (q) => masker(q, { ...at, ...simple }); if (m) { shade(k, at.x, at.z, 1.1); nearFar(k, [m], look); } else look(k); }
 // Runs fn before each drawing of a group. Frames are not tied to the walk's own clock.
 function live(group, fn) { let hook, last = 0; group.traverse((c) => { if (c.isMesh) hook ||= c; }); hook.frustumCulled = false; hook.onBeforeRender = (r, sc, cam) => { const t = now(), dt = Math.min(0.1, t - last); if (dt < 0.004) return; last = t; fn(t, dt, cam); }; }
 
@@ -63,20 +66,33 @@ function window_(k, s, z, name, on = true) {
   gather(k, 'spill' + name, film(pane(name, ...H.glass), '#fff', 0.32, true), flat(1.5, 4.4), s * (HW - 2.4), 0.03, z, s * PI / 2);
   for (const a of [0, 0.5]) gather(k, 'beam' + name, film(shaft(), H.light, 0.2, true), new THREE.PlaneGeometry(1.2, 4.6).translate(0, -2.3, 0).rotateX(-0.95), s * (HW - 0.1), y + 2.9, z + a * 0.3, ry + a); k.anims.push([k.glow(s * (HW - 0.3), y + 1.25, z, H.light, 3, 0.42), 'flicker']); k.light(s * (HW - 1.1), 2, z, H.light, name === 'white' ? 9 : 13, 9.5, 0.12);
 }
+// One window of plain tinted glass, with the corridor and its brazier really behind it.
+const leads = (c) => canvasTex('leads' + c, 256, 512, (g, w, h) => { g.globalAlpha = 0.34; g.fillStyle = c; g.fillRect(0, 0, w, h); g.globalAlpha = 1; g.strokeStyle = '#08070a'; g.lineWidth = 4; for (let i = -10; i < 14; i++) for (const q of [-1, 1]) { g.beginPath(); g.moveTo(i * 52, q > 0 ? 0 : h); g.lineTo(i * 52 + 290, q > 0 ? h : 0); g.stroke(); } });
+function corridor(k, s, z, name) {
+  const H = HUES[name], w = 1.5, h = 2.6, y = 0.45, ry = -s * PI / 2, black = name === 'black', wall = black ? 'cloth' : 'damask', c = black ? '#1b171c' : GOLD, W = 2.2, top = SPRING - y;
+  const f = new THREE.Shape(); f.moveTo(-W / 2, -0.03); f.lineTo(W / 2, -0.03); f.lineTo(W / 2, top); f.lineTo(-W / 2, top); f.closePath(); f.holes.push(lancet(w, h, 0, THREE.Path)); k.slab(wall, f, 0.2, { x: s * (HW + 0.1), y, z, ry, c: H.wall }); k.box(wall, 0.2, y, W, s * (HW + 0.1), y / 2, z, { c: H.wall });
+  const r = lancet(w + 0.4, h + 0.3); r.holes.push(lancet(w, h, 0, THREE.Path)); k.slab('metal', r, 0.34, { x: s * (HW - 0.04), y: y - 0.03, z, ry, c }); k.box('metal', 0.42, 0.14, w + 0.6, s * (HW - 0.12), y - 0.06, z, { c });
+  const g = new THREE.ShapeGeometry(lancet(w, h), 14), p = g.attributes.position, u = g.attributes.uv; for (let i = 0; i < p.count; i++) u.setXY(i, p.getX(i) / w + 0.5, p.getY(i) / h); gather(k, 'leads' + name, () => new THREE.MeshBasicMaterial({ map: leads(H.light), transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }), g, s * (HW + 0.02), y, z, ry);
+  k.box('flags', 2.4, 0.1, 4.6, s * (HW + 1.4), -0.05, z, { c: '#6a5a50' }); k.box('blocks', 0.2, 4, 4.6, s * (HW + 2.5), 2, z, { c: '#8a7466' }); k.box('blocks', 2.4, 0.2, 4.6, s * (HW + 1.4), 3.7, z, { c: '#4a3e38' }); for (const q of [-1, 1]) k.box('blocks', 2.4, 4, 0.2, s * (HW + 1.4), 2, z + q * 2.3, { c: '#6a5a50' });
+  const x = s * (HW + 1.15); if (!k.model('masque-brazier', { x, z, ry })) { k.put('metal', lathe([[0, 0.75], [0.3, 0.85], [0.42, 1.08], [0.38, 1.08], [0, 0.95]], 18), { x, z, c: '#2a2422' }); for (let i = 0; i < 3; i++) { const a = i * PI * 2 / 3; limb(k, 'metal', V(x + Math.cos(a) * 0.42, 0, z + Math.sin(a) * 0.42), V(x + Math.cos(a) * 0.26, 0.9, z + Math.sin(a) * 0.26), 0.03, 0.03, '#2a2422'); } }
+  for (let i = 0; i < 6; i++) { const e = k.glow(x + k.r.r(-0.16, 0.16), 1.2 + i * 0.07, z + k.r.r(-0.18, 0.18), i % 2 ? '#ffb040' : '#ff6a1c', 1, 0.75), b = 0.34 + (5 - i) * 0.07, q = k.r() * 9, y0 = e.position.y; k.anims.push([e, () => { const t = now() * 7 + q, n = 1 + Math.sin(t) * 0.16 + Math.sin(t * 2.3) * 0.12; e.scale.set(b * (2 - n), b * 2.1 * n, 1); e.position.y = y0 + (n - 1) * 0.22; }]); }
+  k.glow(x, 1.4, z, '#ff7a2a', 2.6, 0.5); k.light(x, 1.9, z, '#ff9a4a', 9, 6, 0.25); gather(k, 'spill' + name, film(pane(name, ...H.glass), '#fff', 0.32, true), flat(1.5, 4.4), s * (HW - 2.4), 0.03, z, s * PI / 2); k.light(s * (HW - 1.1), 2, z, H.light, 13, 9.5, 0.2);
+}
 function pendantGold(k, x, z, y = 3.3) { k.cyl('metal', 0.012, 0.012, 5.6 - y, x, (5.6 + y) / 2, z, { c: GOLD, seg: 5 }); k.put('metal', lathe([[0, 0], [0.03, 0.05], [0.05, 0.12], [0.19, 0.26], [0.23, 0.4], [0.19, 0.54], [0.05, 0.66], [0.03, 0.74], [0, 0.78]], 12), { x, y: y - 0.7, z, c: GOLD }); k.put('metal', new THREE.TorusGeometry(0.34, 0.018, 6, 24), { x, y: y - 0.3, z, rx: PI / 2, c: '#f0c060' }); for (let i = 0; i < 6; i++) { const a = i * PI / 3; k.ball('metal', 0.035, x + Math.cos(a) * 0.34, y - 0.38, z + Math.sin(a) * 0.34, { c: '#f0c060', seg: 6 }); } }
 function urn(k, x, z, s = 1) { k.put('metal', lathe([[0, 0], [0.2, 0], [0.2, 0.05], [0.07, 0.12], [0.06, 0.2], [0.24, 0.42], [0.27, 0.62], [0.15, 0.8], [0.13, 0.88], [0.2, 0.95], [0, 0.93]], 18), { x, z, s, c: GOLD }); for (const q of [-1, 1]) k.put('metal', new THREE.TorusGeometry(0.13, 0.02, 6, 12), { x: x + q * 0.27 * s, y: 0.66 * s, z, s, c: GOLD }); shade(k, x, z, 0.6 * s); }
 
 // One coloured chamber between z0 and z1 (both negative, z1 further on).
-function chamber(k, z0, z1, name, { dark = 1e9, bare = false } = {}) {
+function chamber(k, z0, z1, name, { dark = 1e9, bare = false, open = null } = {}) {
   const H = HUES[name], L = z0 - z1, mid = (z0 + z1) / 2, black = name === 'black', wall = black ? 'cloth' : 'damask';
   k.box(black ? 'cloth' : 'flags', HW * 2, 0.1, L, 0, -0.05, mid, { c: H.floor }); if (!black) k.box('carpet', 2.1, 0.02, L, 0, 0.012, mid, { c: H.cloth });
-  for (const s of [-1, 1]) k.box(wall, 0.2, SPRING, L, s * (HW + 0.1), SPRING / 2, mid, { c: H.wall });
   vault(k, z0, z1, black ? 'cloth' : 'plaster', H.vault);
-  const n = Math.max(1, Math.round(L / 5.4)), b = L / n, trim = black ? '#1d181e' : name === 'white' ? '#efeae0' : GOLD;
+  const n = Math.max(1, Math.round(L / 5.4)), b = L / n, bay = open ? Math.max(0, Math.min(n - 1, Math.round((z0 - open.z) / b - 0.5))) : -1, gap = z0 - b * (bay + 0.5);
+  for (const s of [-1, 1]) for (const [a, e] of open?.side === s ? [[z0, gap + 1.1], [gap - 1.1, z1]] : [[z0, z1]]) k.box(wall, 0.2, SPRING, a - e, s * (HW + 0.1), SPRING / 2, (a + e) / 2, { c: H.wall });
+  const trim = black ? '#1d181e' : name === 'white' ? '#efeae0' : GOLD;
   for (let i = 0; i < n; i++) {
     const zc = z0 - b * (i + 0.5), wide = b > 2.4;
     for (const s of [-1, 1]) {
-      if (wide) window_(k, s, zc, name, -zc < dark); const w = (b - (wide ? 1.9 : 0)) / 2; if (w > 0.35) for (const q of [-1, 1]) drape(k, s * (HW - 0.02), zc + q * (b / 2 - w / 2), w, SPRING + 0.2, -s * PI / 2, H.cloth);
+      if (i === bay && s === open.side) corridor(k, s, zc, name); else if (wide) window_(k, s, zc, name, -zc < dark); const w = (b - (wide ? 1.9 : 0)) / 2; if (w > 0.35) for (const q of [-1, 1]) drape(k, s * (HW - 0.02), zc + q * (b / 2 - w / 2), w, SPRING + 0.2, -s * PI / 2, H.cloth);
       if (!bare && wide && k.r() < 0.75) urn(k, s * (HW - 0.62), zc + b * 0.36, k.r.r(0.8, 1.1));
     }
     if (!wide) k.light(0, 3.5, zc, H.light, 15, 7, 0.12);
@@ -85,7 +101,7 @@ function chamber(k, z0, z1, name, { dark = 1e9, bare = false } = {}) {
   }
   for (const s of [-1, 1]) k.box(black ? 'cloth' : 'metal', 0.2, 0.12, L, s * (HW - 0.06), SPRING + 0.2, mid, { c: trim });
 }
-const suite = (name, o = {}) => (k, L, st) => { chamber(k, 0, -L, name, o); crowd(k, L, st, name, o.crowd || 0, o); o.extra?.(k, L, st); };
+const suite = (name, o = {}) => (k, L, st) => { chamber(k, 0, -L, name, o.tripod ? { ...o, open: { side: -st[0].side, z: st[0].z - 3.5 } } : o); crowd(k, L, st, name, o.crowd || 0, o); o.extra?.(k, L, st); };
 // Several chambers opening on each other through wide arches: [name, where it ends].
 function enfilade(k, L, list) { let z = 0; list.forEach(([n, end], i) => { const e = -(end || L); chamber(k, z, e, n); if (i < list.length - 1) screen(k, e, n, list[i + 1][0], 4.6, 4.9); z = e; }); }
 function screen(k, z, a, b, w, h) { for (const [n, d] of [[a, 0.12], [b, -0.12]]) { const H = HUES[n], s = new THREE.Shape(); s.moveTo(-6, 0); s.lineTo(6, 0); s.lineTo(6, 6.6); s.lineTo(-6, 6.6); s.closePath(); s.holes.push(lancet(w + 0.14, h + 0.12, 0, THREE.Path)); k.slab(n === 'black' ? 'cloth' : 'damask', s, 0.24, { y: -0.03, z: z + d, c: H.wall }); } const f = lancet(w + 0.3, h + 0.26); f.holes.push(lancet(w, h, 0, THREE.Path)); const dark = a === 'black' || b === 'black'; k.slab(dark ? 'cloth' : 'metal', f, 0.6, { y: -0.03, z, c: dark ? '#241d25' : GOLD }); }
@@ -116,11 +132,15 @@ function masker(k, { x = 0, z = 0, ry = 0, s = 1, hue = '#888', kind = k.r.pick(
   });
 }
 // Couples turning together. The clock stops them all at once, and then they go on.
-function waltz(k, x, z, hue) { const g = part(k, x, z, k.r() * 6, (q) => { masker(q, { z: -0.36, hue, gown: true, pose: 'dance' }); masker(q, { z: 0.36, ry: PI, hue, gown: false, pose: 'dance' }); }); const a = g.rotation.y, dir = k.r() < 0.5 ? 1 : -1; live(g, (t) => { if (calm.matches) return; const c = Math.floor(t / 22), u = t - c * 22, e = Math.min(u, 16); g.rotation.y = a + dir * (c * 16 + e) * 0.85; g.position.y = u < 16 ? Math.abs(Math.sin(t * PI)) * 0.025 : 0; }); }
+function waltz(k, x, z, hue, fine) {
+  const pair = (q) => { masker(q, { z: -0.36, hue, gown: true, pose: 'dance' }); masker(q, { z: 0.36, ry: PI, hue, gown: false, pose: 'dance' }); };
+  const g = part(k, x, z, k.r() * 6, (q) => { const a = fine && q.model('masque-moon', { z: -0.46 }), b = fine && q.model('masque-beaked', { z: 0.46, ry: PI }); if (a && b) { shade(q, 0, 0, 1.9); nearFar(q, [a, b], pair); } else { for (const m of [a, b]) m && m.parent.removeFromParent(); pair(q); } }); const a = g.rotation.y, dir = k.r() < 0.5 ? 1 : -1;
+  k.anims.push([g, () => { if (calm.matches) return; const t = now(), c = Math.floor(t / 22), u = t - c * 22, e = Math.min(u, 16); g.rotation.y = a + dir * (c * 16 + e) * 0.85; g.position.y = u < 16 ? Math.abs(Math.sin(t * PI)) * 0.025 : 0; }]);
+}
 const clear = (st, x, z) => st.every((t) => !(Math.sign(x) === t.side && z - t.z > -1.3 && z - t.z < 3.4));
 function crowd(k, L, st, name, n, { mode = 'revel' } = {}) {
   if (!n) return; const hue = HUES[name].light; for (let z = -1.6; z > -L + 1; z -= 1.35) for (const s of [-1, 1]) { const x = s * (mode === 'shrink' ? k.r.r(3.4, 3.8) : k.r.r(2.7, 3.7)), q = z + k.r.r(-0.35, 0.35); if (k.r() > n || !clear(st, x, q)) continue; masker(k, { x, z: q, ry: -s * PI / 2 + k.r.r(-0.7, 0.7) + (mode === 'shrink' ? s * 0.4 : 0), s: k.r.r(0.93, 1.07), hue, pose: mode === 'shrink' ? k.r.pick(['recoil', 'recoil', 'stand']) : k.r.pick(['stand', 'raise', 'stand', 'dance']) }); }
-  if (mode === 'revel') for (const t of st) { waltz(k, -t.side * 1.95, t.z - 2.7, hue); waltz(k, t.side * 2.1, t.z - 4, hue); masker(k, { x: -t.side * 1.35, z: t.z - 4.3, ry: t.side * 0.35, hue, pose: 'raise' }); masker(k, { x: -t.side * 3, z: t.z - 1.9, ry: t.side * 0.7, hue, pose: 'stand' }); }
+  if (mode === 'revel') for (const t of st) { waltz(k, -t.side * 2.05, t.z - 2.8, hue, true); waltz(k, t.side * 2.1, t.z - 4, hue); guest(k, t.i % 2 ? 'masque-moon' : 'masque-beaked', { x: -t.side * 1.3, z: t.z - 4.45, ry: t.side * 0.35 }, { hue, pose: 'raise' }); masker(k, { x: -t.side * 3, z: t.z - 1.9, ry: t.side * 0.7, hue, pose: 'stand' }); }
 }
 
 // ---- the figure -------------------------------------------------------------------
@@ -133,7 +153,7 @@ const face = () => canvasTex('corpse', 256, 256, (g) => { const r = rng(4); g.fi
 // Shroud, hood and mask. hollow leaves out the wearer, as the revellers found it.
 function redDeath(k, { hollow = false, lean = 0, far = false } = {}) {
   // The model is heavy, so one that stands far off is left out until you come near.
-  const made = !hollow && k.model('figure'); if (made) { shade(k, 0, 0, 1.2); if (!far) { const lod = new THREE.LOD(), at = made.parent; at.removeFromParent(); lod.addLevel(at, 0); lod.addLevel(new THREE.Object3D(), 13, 0.05); k.group.add(lod); } return; }
+  const made = !hollow && k.model('figure'); if (made) { shade(k, 0, 0, 1.2); if (!far) nearFar(k, [made]); return; }
   const g = lathe([[0.4, 0], [0.37, 0.3], [0.29, 0.9], [0.23, 1.3], [0.27, 1.62], [0.22, 1.74], [0.1, 1.84]], 64), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(z, x), f = 1 + (Math.sin(a * 11) * 0.075 + Math.sin(a * 5 + y * 1.5) * 0.06) * (1 - y / 2.1); p.setXYZ(i, x * f + lean * (y / 2) ** 2, y, z * f * 0.8); } g.computeVertexNormals();
   const cloth = () => new THREE.MeshStandardMaterial({ map: linen(), roughness: 1, side: THREE.DoubleSide, emissive: '#2a2220', emissiveIntensity: 0.5 }), L = lean * 0.9; k.mesh(g, cloth());
   const hood = new THREE.SphereGeometry(0.215, 28, 16, PI / 2 + 0.72, 2 * PI - 1.44); hood.scale(0.92, 1.22, 1.08); k.mesh(hood, cloth(), L, 1.93, -0.015); k.put('black', new THREE.SphereGeometry(0.17, 14, 10), { x: L, y: 1.93, z: -0.045, s: [0.9, 1.2, 0.8] });
@@ -150,7 +170,7 @@ function procession(k, L) {
   live(g, (t, dt, cam) => { p.setFromMatrixPosition(cam.matrixWorld); k.group.worldToLocal(p); const want = Math.min(-7.5, p.z - 7.2); z += Math.max(-dt * 3.4, Math.min(dt * 3.4, want - z)); if (Math.abs(want - z) > 9) z = want; g.position.set(Math.sin(z * 1.1) * 0.035, 0, z); g.scale.setScalar(z < -L - 3 ? 1e-4 : 1); });
 }
 function fallen(k, x, z, ry, hue, c) { shade(k, x, z, 1.6, 1.3, ry); k.at(x, 0, z, ry, () => { const C = tint(c || k.r.pick(GARB), hue, 0.2); k.put('flat', lathe([[0, 0], [0.34, 0], [0.3, 0.45], [0.19, 0.95], [0.22, 1.25], [0.08, 1.46], [0, 1.48]], 14), { y: 0.13, z: 0.6, rx: -PI / 2, s: [1, 1, 0.42], c: C }); k.ball('flat', 0.12, 0.05, 0.11, -1.0, { c: '#2a2024' }); k.put('metal', new THREE.SphereGeometry(0.1, 12, 8), { x: 0.34, y: 0.05, z: -1.1, s: [0.85, 0.4, 1.1], c: '#e3b24c' }); limb(k, 'flat', V(0.18, 0.12, -0.6), V(0.5, 0.05, -0.85), 0.055, 0.045, C); limb(k, 'flat', V(0.5, 0.05, -0.85), V(0.56, 0.04, -1.2), 0.045, 0.05, C); limb(k, 'flat', V(-0.18, 0.12, -0.6), V(-0.52, 0.05, -0.5), 0.055, 0.045, C); }); }
-function prince(k, x, z, ry) { masker(k, { x, z, ry, s: 1.06, hue: '#c9a040', kind: 2, gown: false, pose: 'point', c: '#7a1420' }); k.light(x * 0.8, 2.6, z + 1.2, '#ffd9a0', 9, 6); }
+function prince(k, x, z, ry) { if (k.model('prince', { x, z, ry })) shade(k, x, z, 1); else masker(k, { x, z, ry, s: 1.06, hue: '#c9a040', kind: 2, gown: false, pose: 'point', c: '#7a1420' }); k.light(x * 0.8, 2.6, z + 1.2, '#ffd9a0', 9, 6); }
 
 // ---- the clock ---------------------------------------------------------------------
 const dial = (h, m) => canvasTex(`dial${h}-${m}`, 512, 512, (g) => {
@@ -191,10 +211,10 @@ const Z = {
       for (const t of st) { const o = -t.side; for (let i = 0; i < 5; i++) { const x = o * (3.7 - (i % 2) * 0.1), z = t.z + 1.6 - i * 1.02; k.put('grain', lathe([[0, 0], [0.33, 0], [0.42, 0.5], [0.33, 1], [0, 1]], 16), { x, z, c: '#6a4426' }); for (const y of [0.14, 0.5, 0.86]) k.put('metal', new THREE.TorusGeometry(y === 0.5 ? 0.42 : 0.365, 0.02, 5, 20), { x, y, z, rx: PI / 2, c: '#3a3634' }); if (i % 2) k.put('grain', lathe([[0, 0], [0.33, 0], [0.42, 0.5], [0.33, 1], [0, 1]], 16), { x, y: 1, z: z + 0.5, c: '#5c3a20' }); } for (let i = 0; i < 4; i++) k.put('cloth', new THREE.SphereGeometry(0.34, 10, 8), { x: o * 2.75, y: 0.24, z: t.z - 0.2 - i * 0.62, s: [0.9, 0.8, 0.8], c: '#a08a64', v: 0.3 }); k.light(o * 2.4, 2.8, t.z + 1, '#ffb060', 13, 10, 0.15); k.light(t.side * 2.5, 2.8, t.z - 5, '#ffa050', 10, 9, 0.15); }
       k.edges(HW, L, 40);
     } },
-  blue: room('blue', '#6d92f0', 0.8, { fire: 0.4, wind: 0.08 }, {}, '#060a1c'),
-  purple: room('purple', '#d080d8', 0.72, { fire: 0.4, wind: 0.08 }, {}, '#14061a'),
+  blue: room('blue', '#6d92f0', 0.8, { fire: 0.4, wind: 0.08 }, { tripod: true }, '#060a1c'),
+  purple: room('purple', '#d080d8', 0.72, { fire: 0.4, wind: 0.08 }, { tripod: true }, '#14061a'),
   vista: { hw: HW, fog: ['#0b0a0c', 0.022], amb: ['#c8c0b8', '#1a1618', 0.75], sound: { fire: 0.4, dread: 0.12, clock: 0.1 }, build: (k, L) => enfilade(k, L, [['green', 8.4], ['orange', 12.3], ['white', 20.3], ['violet']]) },
-  black: { hw: HW, fog: ['#080204', 0.036], amb: ['#8a4640', '#120608', 0.62], sound: { fire: 0.3, dread: 0.45, clock: 0.8 }, build: suite('black', { bare: true, extra(k, L, st) { ebony(k, -st[1].side * 2.7, st[1].z - 4.4, st[1].side * 0.5, { h: 10, m: 59 }); } }) },
+  black: { hw: HW, fog: ['#080204', 0.036], amb: ['#8a4640', '#120608', 0.62], sound: { fire: 0.3, dread: 0.45, clock: 0.8 }, build: suite('black', { bare: true, tripod: true, extra(k, L, st) { ebony(k, -st[1].side * 2.7, st[1].z - 4.4, st[1].side * 0.5, { h: 10, m: 59 }); } }) },
   blueRevel: room('blue', '#7d9ef4', 0.95, revel, { crowd: 0.75, bare: true }, '#070c22'),
   purpleRevel: room('purple', '#dc90e2', 0.9, revel, { crowd: 0.8, bare: true }, '#18081e'),
   greenRevel: room('green', '#7fe0a8', 0.85, revel, { crowd: 0.8, bare: true }, '#04140c'),
@@ -206,10 +226,10 @@ const Z = {
     if (b) { prince(k, -b.side * 1.35, b.z - 2.4, b.side * 0.35); for (const [x, z] of [[2.2, -3.1], [2.9, -2.2], [1.6, -3.9]]) masker(k, { x: -b.side * x, z: b.z + z, ry: b.side * 0.4, hue: '#dfe6ff', c: '#8a86a0', pose: 'recoil' }); }
     if (c) { prince(k, -c.side * 2.5, c.z - 3.6, -c.side * -0.9); part(k, -c.side * 1.35, c.z - 2.9, -c.side * 0.5, (q) => redDeath(q)); }
   } }, '#060a1c'),
-  passage: { hw: HW, fog: ['#0a080b', 0.024], amb: ['#bcb0b4', '#1a1418', 0.72], sound: walked, build(k, L, st) { enfilade(k, L, [['purple', 8.2], ['green', 10.4], ['orange', 12.6], ['white', 20.2], ['violet']]); crowd(k, L, st, 'white', 0.5, { mode: 'shrink' }); procession(k, L); } },
+  passage: { hw: HW, fog: ['#0a080b', 0.024], amb: ['#bcb0b4', '#1a1418', 0.72], sound: walked, build(k, L, st) { enfilade(k, L, [['purple', 8.2], ['green', 10.4], ['orange', 12.6], ['white', 20.2], ['violet']]); crowd(k, L, st, 'white', 0.5, { mode: 'shrink' }); prince(k, -st[1].side * 1.25, st[1].z - 2.7, PI + st[1].side * 0.25); procession(k, L); } },
   blackEnd: { hw: HW, fog: ['#070203', 0.042], amb: ['#7c3c38', '#0e0506', 0.55], sound: { dread: 0.7, clock: 0.5 }, build: suite('black', { bare: true, dark: 14, extra(k, L, st) {
-    const [a, b] = st, o = -a.side; ebony(k, o * 2.9, a.z - 5.2, -o * 0.5, { h: 12, m: 4 }); part(k, o * 1.6, a.z - 3.9, -o * 0.35, (q) => redDeath(q, { hollow: true, lean: o * 0.12 })); masker(k, { x: o * 2.6, z: a.z - 3.4, ry: -o * 1.9, hue: '#7a2018', pose: 'point' }); masker(k, { x: o * 1.05, z: a.z - 4.9, ry: o * 0.6, hue: '#7a2018', pose: 'dance' });
-    fallen(k, o * 1.95, a.z - 1.7, -o * 1.1, '#c9a040', '#7a1420'); k.at(o * 1.05, 0.02, a.z - 0.7, 0.7, () => { k.box('silver', 0.3, 0.008, 0.036, 0.08, 0.012, 0, { c: '#f2f0ea' }); k.box('metal', 0.02, 0.02, 0.13, -0.08, 0.014, 0, { c: GOLD }); k.cyl('metal', 0.013, 0.013, 0.12, -0.15, 0.014, 0, { rz: PI / 2, c: GOLD, seg: 8 }); }); k.glow(o * 1.05, 0.08, a.z - 0.7, '#ffd9c0', 0.5, 0.4); k.light(o * 1.4, 2.2, a.z - 0.6, '#ff8a6a', 9, 6);
+    const [a, b] = st, o = -a.side; ebony(k, o * 2.9, a.z - 5.2, -o * 0.5, { h: 12, m: 4 }); part(k, o * 1.6, a.z - 3.9, -o * 0.35, (q) => redDeath(q, { hollow: true, lean: o * 0.12 })); guest(k, 'masque-beaked', { x: o * 2.6, z: a.z - 3.4, ry: -o * 1.9 }, { hue: '#7a2018', pose: 'point' }); guest(k, 'masque-moon', { x: o * 1.05, z: a.z - 4.9, ry: o * 0.6 }, { hue: '#7a2018', pose: 'dance' });
+    fallen(k, o * 1.95, a.z - 1.7, -o * 1.1, '#c9a040', '#17555c'); k.at(o * 1.05, 0.02, a.z - 0.7, 0.7, () => { k.box('silver', 0.3, 0.008, 0.036, 0.08, 0.012, 0, { c: '#f2f0ea' }); k.box('metal', 0.02, 0.02, 0.13, -0.08, 0.014, 0, { c: GOLD }); k.cyl('metal', 0.013, 0.013, 0.12, -0.15, 0.014, 0, { rz: PI / 2, c: GOLD, seg: 8 }); }); k.glow(o * 1.05, 0.08, a.z - 0.7, '#ffd9c0', 0.5, 0.4); k.light(o * 1.4, 2.2, a.z - 0.6, '#ff8a6a', 9, 6);
     if (b) { const q = -b.side; [[1.7, -1.5, 0.9], [2.8, -0.4, 2], [1.8, -4, -0.7], [-2.6, -3.4, 1.4], [3.2, -4, 0.2]].forEach(([x, z, r]) => fallen(k, q * x, b.z + z, r, '#7a2018')); k.light(q * 2, 2.6, b.z - 1.4, '#a83226', 4, 7, 0.4); }
   } }) },
 };
@@ -222,7 +242,7 @@ for (const z of Object.values(Z)) { const build = z.build; z.build = (k, L, st) 
 
 export default {
   zones: Z,
-  models: { clock: 'stories/masque-of-the-red-death/models/ebony-clock.glb', figure: 'stories/masque-of-the-red-death/models/masked-figure.glb' },
+  models: { clock: 'stories/masque-of-the-red-death/models/ebony-clock.glb', figure: 'stories/masque-of-the-red-death/models/masked-figure.glb', prince: 'stories/masque-of-the-red-death/models/prince-prospero.glb', 'masque-moon': 'stories/masque-of-the-red-death/models/reveller-moon.glb', 'masque-beaked': 'stories/masque-of-the-red-death/models/reveller-beaked.glb', 'masque-brazier': 'stories/masque-of-the-red-death/models/tripod-brazier.glb' },
   pick: (board, prev) => PLAN[board.id] || prev || 'black',
   door(k, from, to) {
     if (!from) { k.box('blocks', 30, 5.4, 0.5, 0, 2.7, 0.7, { c: '#4a3c38' }); return; }
