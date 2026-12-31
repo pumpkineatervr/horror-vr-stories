@@ -18,6 +18,8 @@ async function open(s) {
   $('#home').hidden = true; $('#walk').hidden = false; $('#loading').hidden = false; $('#loading p').textContent = `Opening ${s.title}`; document.title = s.title;
   try {
     const [story, { Walk }, world, recordings] = await Promise.all([load(s), import('./walk.js'), (WORLDS[s.world] || WORLDS['war-in-heaven'])(), fetch(`stories/${s.slug}/audio/index.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})), ...['64px "Sorts Mill Goudy"', 'italic 64px "Sorts Mill Goudy"', '64px "Goudy Bookletter 1911"'].map((f) => document.fonts.load(f).catch(() => 0))]);
+    // Don't hold the door for long: without its models a story uses simpler shapes.
+    const { loadModels } = await import('./kit.js'); await Promise.race([loadModels(world.default.models), new Promise((r) => setTimeout(r, 6000))]);
     if (location.hash.slice(1) !== s.slug) return; await new Promise((r) => setTimeout(r, 60));
     const list = $('#stops'); const groups = new Map(); story.boards.forEach((b, i) => { const g = b.chapter ? `Chapter ${b.chapter}` : 'Boards'; if (!groups.has(g)) groups.set(g, el('optgroup', { label: g })); groups.get(g).append(el('option', { value: i, textContent: b.heading })); }); list.replaceChildren(...groups.values());
     const prefs = { voice: false, fade: true, sound: true, jump: false, ...store.get('prefs', {}), voice: false }; const place = store.get('at-' + s.slug, 0); const canvas = el('canvas', { id: 'view' }); canvas.setAttribute('aria-label', `${story.title}, a walk in three dimensions. Use the Text button for the words.`); canvas.setAttribute('role', 'img'); $('#view').replaceWith(canvas);

@@ -142,6 +142,7 @@ const PLAN = {
 };
 
 export default {
+  models: { graal: 'stories/war-in-heaven/models/graal.glb' },
   zones: Z,
   // The place named first in the board's setting wins; the rest of the scene breaks ties.
   pick(board, prev) {
