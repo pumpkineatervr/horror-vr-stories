@@ -131,8 +131,9 @@ const linen = () => canvasTex('shroud', 512, 1024, (g, w, h) => {
 });
 const face = () => canvasTex('corpse', 256, 256, (g) => { const r = rng(4); g.fillStyle = '#b9b19c'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 300; i++) { g.fillStyle = `rgba(${r.r(110, 160) | 0},4,6,${r.r(0.4, 0.9)})`; g.beginPath(); g.arc(r() * 256, r.r(40, 200), r() ** 3 * 7 + 0.7, 0, 7); g.fill(); } });
 // Shroud, hood and mask. hollow leaves out the wearer, as the revellers found it.
-function redDeath(k, { hollow = false, lean = 0 } = {}) {
-  if (!hollow && k.model('figure')) { shade(k, 0, 0, 1.2); return; }
+function redDeath(k, { hollow = false, lean = 0, far = false } = {}) {
+  // The model is heavy, so one that stands far off is left out until you come near.
+  const made = !hollow && k.model('figure'); if (made) { shade(k, 0, 0, 1.2); if (!far) { const lod = new THREE.LOD(), at = made.parent; at.removeFromParent(); lod.addLevel(at, 0); lod.addLevel(new THREE.Object3D(), 13, 0.05); k.group.add(lod); } return; }
   const g = lathe([[0.4, 0], [0.37, 0.3], [0.29, 0.9], [0.23, 1.3], [0.27, 1.62], [0.22, 1.74], [0.1, 1.84]], 64), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(z, x), f = 1 + (Math.sin(a * 11) * 0.075 + Math.sin(a * 5 + y * 1.5) * 0.06) * (1 - y / 2.1); p.setXYZ(i, x * f + lean * (y / 2) ** 2, y, z * f * 0.8); } g.computeVertexNormals();
   const cloth = () => new THREE.MeshStandardMaterial({ map: linen(), roughness: 1, side: THREE.DoubleSide, emissive: '#2a2220', emissiveIntensity: 0.5 }), L = lean * 0.9; k.mesh(g, cloth());
   const hood = new THREE.SphereGeometry(0.215, 28, 16, PI / 2 + 0.72, 2 * PI - 1.44); hood.scale(0.92, 1.22, 1.08); k.mesh(hood, cloth(), L, 1.93, -0.015); k.put('black', new THREE.SphereGeometry(0.17, 14, 10), { x: L, y: 1.93, z: -0.045, s: [0.9, 1.2, 0.8] });
@@ -145,7 +146,7 @@ function redDeath(k, { hollow = false, lean = 0 } = {}) {
 }
 // It keeps the same measured distance ahead, however fast you follow.
 function procession(k, L) {
-  const g = part(k, 0, -9, PI, (q) => redDeath(q)); let z = -9; const p = V(0, 0, 0);
+  const g = part(k, 0, -9, PI, (q) => redDeath(q, { far: true })); let z = -9; const p = V(0, 0, 0);
   live(g, (t, dt, cam) => { p.setFromMatrixPosition(cam.matrixWorld); k.group.worldToLocal(p); const want = Math.min(-7.5, p.z - 7.2); z += Math.max(-dt * 3.4, Math.min(dt * 3.4, want - z)); if (Math.abs(want - z) > 9) z = want; g.position.set(Math.sin(z * 1.1) * 0.035, 0, z); g.scale.setScalar(z < -L - 3 ? 1e-4 : 1); });
 }
 function fallen(k, x, z, ry, hue, c) { shade(k, x, z, 1.6, 1.3, ry); k.at(x, 0, z, ry, () => { const C = tint(c || k.r.pick(GARB), hue, 0.2); k.put('flat', lathe([[0, 0], [0.34, 0], [0.3, 0.45], [0.19, 0.95], [0.22, 1.25], [0.08, 1.46], [0, 1.48]], 14), { y: 0.13, z: 0.6, rx: -PI / 2, s: [1, 1, 0.42], c: C }); k.ball('flat', 0.12, 0.05, 0.11, -1.0, { c: '#2a2024' }); k.put('metal', new THREE.SphereGeometry(0.1, 12, 8), { x: 0.34, y: 0.05, z: -1.1, s: [0.85, 0.4, 1.1], c: '#e3b24c' }); limb(k, 'flat', V(0.18, 0.12, -0.6), V(0.5, 0.05, -0.85), 0.055, 0.045, C); limb(k, 'flat', V(0.5, 0.05, -0.85), V(0.56, 0.04, -1.2), 0.045, 0.05, C); limb(k, 'flat', V(-0.18, 0.12, -0.6), V(-0.52, 0.05, -0.5), 0.055, 0.045, C); }); }
@@ -236,6 +237,6 @@ export default {
     for (const s of [-1, 1]) drape(k, s * 1.62, -0.36, 0.7, 3.5, PI, HUES[b].cloth);
   },
   // The fires are out. The clock has stopped, and it is still there.
-  finale: { hw: HW, length: 17, fog: ['#040102', 0.05], amb: ['#6a2a28', '#080304', 0.42], sound: { dread: 0.8, wind: 0.3 }, build(k, L) { chamber(k, 0, -L, 'black', { dark: 0, bare: true }); k.box('cloth', HW * 2, 6.4, 0.2, 0, 3.2, -L + 0.1, { c: '#0c0a0d' }); drape(k, 0, -L + 0.25, HW * 2, 5, 0, '#1c1216'); ebony(k, 0, -L + 1.1, 0, { h: 12, m: 7, stopped: true }); k.at(0, 0, 0, 0, () => part(k, 0, -L + 2.3, 0, (q) => redDeath(q))); k.light(0, 2.7, -L + 4, '#ff3a26', 12, 8, 0.08); [[-2.3, -4, 0.4], [2.5, -6, 2.2], [-2.7, -8.5, 1.2], [2.2, -10.5, -0.5], [-2, -12, 2.6]].forEach(([x, z, r]) => fallen(k, x, z, r, '#7a2018')); k.light(0, 3, -5, '#a02a20', 6, 9); flush(k); } },
+  finale: { hw: HW, length: 17, fog: ['#040102', 0.05], amb: ['#6a2a28', '#080304', 0.42], sound: { dread: 0.8, wind: 0.3 }, build(k, L) { chamber(k, 0, -L, 'black', { dark: 0, bare: true }); k.box('cloth', HW * 2, 6.4, 0.2, 0, 3.2, -L + 0.1, { c: '#0c0a0d' }); drape(k, 0, -L + 0.25, HW * 2, 5, 0, '#1c1216'); ebony(k, 0, -L + 1.1, 0, { h: 12, m: 7, stopped: true }); k.at(0, 0, 0, 0, () => part(k, 0, -L + 2.3, 0, (q) => redDeath(q, { far: true }))); k.light(0, 2.7, -L + 4, '#ff3a26', 12, 8, 0.08); [[-2.3, -4, 0.4], [2.5, -6, 2.2], [-2.7, -8.5, 1.2], [2.2, -10.5, -0.5], [-2, -12, 2.6]].forEach(([x, z, r]) => fallen(k, x, z, r, '#7a2018')); k.light(0, 3, -5, '#a02a20', 6, 9); flush(k); } },
   beacon: '#b01a10',
 };
