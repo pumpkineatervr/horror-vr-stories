@@ -11,7 +11,7 @@ export class Sound {
     nz('wind', 'bandpass', 380, 1.4, 0.07, 210); nz('street', 'lowpass', 150, 0.6, 0.11, 50);
     const tone = (k, fs, type, cut) => { const g = chan(k), f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = cut; f.connect(g); fs.forEach((x, i) => { const o = c.createOscillator(); o.type = type; o.frequency.value = x; o.detune.value = i * 5 - 6; const a = c.createGain(); a.gain.value = 0.3 / fs.length; o.connect(a).connect(f); o.start(); }); };
     tone('drone', [41.2, 41.5, 61.9, 82.1], 'sawtooth', 190); tone('dread', [38.9, 55, 58.3, 77.9], 'sawtooth', 260); tone('held', [392, 392.8, 587.3, 784], 'sine', 2400);
-    for (const k of ['tick', 'bell', 'fire', 'phone', 'bird', 'drip']) chan(k);
+    for (const k of ['tick', 'bell', 'fire', 'phone', 'bird', 'drip', 'waltz', 'clock']) chan(k);
     this.timer = setInterval(() => this.beat(), 250); this.t = 0;
   }
   to(mix) { this.mix = mix; const t = this.c.currentTime; for (const k in this.ch) this.ch[k].gain.setTargetAtTime(mix[k] || 0, t, 1.6); }
@@ -24,6 +24,9 @@ export class Sound {
     if (m.fire && Math.random() < 0.6) this.puff('fire', 700 + Math.random() * 2600, 0.03 + Math.random() * 0.07, Math.random() * 0.6, Math.random() * 0.2);
     if (m.phone && n % 12 < 6 && n % 12 !== 2 && n % 12 !== 3) for (let i = 0; i < 5; i++) this.ping('phone', i % 2 ? 1180 : 1010, 0.16, 0.09, 'triangle', i * 0.05);
     if (m.bird && Math.random() < 0.09) { const f = 2300 + Math.random() * 1500; for (let i = 0; i < 4; i++) { const o = this.ping('bird', f, 0.1, 0.07, 'sine', i * 0.13); o.frequency.linearRampToValueAtTime(f * 1.3, this.c.currentTime + i * 0.13 + 0.09); } }
+    // A slow minor waltz, a bar every six beats, that stops dead when the dancers do.
+    if (m.waltz && performance.now() / 1000 % 22 < 16) { const bar = Math.floor(n / 6) % 8, q = n % 6, root = [110, 110, 146.8, 110, 87.3, 98, 82.4, 110][bar], third = [1.2, 1.2, 1.2, 1.2, 1.26, 1.26, 1.26, 1.2][bar]; if (q === 0) this.ping('waltz', root, 0.9, 0.3, 'triangle'); if (q === 2 || q === 4) for (const r of [2, 2 * third, 3]) this.ping('waltz', root * r, 0.35, 0.07, 'triangle'); const tune = [[4, 0, 4.8, 0, 6, 0], [5.99, 0, 5.34, 0, 4.8, 0], [4, 0, 4.8, 6, 5.34, 4.8], [6, 0, 0, 0, 4.8, 0], [5.04, 0, 6, 0, 8, 0], [7.56, 0, 6, 0, 5.04, 0], [5.04, 0, 6, 5.04, 4.5, 4], [4, 0, 0, 0, 0, 0]][bar][q]; if (tune) { const o = this.ping('waltz', root * tune, 0.7, 0.13); o.detune.value = Math.random() * 14 - 7; } }
+    if (m.clock && n % 8 === 0) { [1, 2.41, 3.87, 5.13].forEach((r, i) => this.ping('clock', 73 * r, 1.5 - i * 0.3, 0.42 / (i + 1))); this.puff('clock', 420, 0.07, 0.5); }
     if (m.drip && Math.random() < 0.05) this.ping('drip', 900 + Math.random() * 500, 0.12, 0.2);
   }
   step(hard) { if (this.on && this.c.state === 'running') { this.ch.step ||= (() => { const g = this.c.createGain(); g.gain.value = 0.5; g.connect(this.out); g.connect(this.rev); return g; })(); this.puff('step', hard ? 320 : 180, 0.1, hard ? 0.5 : 0.35); } }
