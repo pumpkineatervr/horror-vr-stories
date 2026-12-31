@@ -1,0 +1,34 @@
+# Haunt Story VR
+
+Classic horror books you can walk through, in a browser or a VR headset. Each story is a walkway through its own places, with large standing pages that tell the book in an abridged form of its own language. Lines in red are the author's exact words.
+
+The site is plain static files with no build step, made to be served by GitHub Pages.
+
+## Run it locally
+
+```
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000. A headset needs HTTPS, so test VR on the published site.
+
+## How it is organised
+
+| Path | What it holds |
+| --- | --- |
+| `stories/index.json` | The list of stories on the front page |
+| `stories/<slug>/story.json` | The text of one story, as an ordered list of boards |
+| `js/worlds/<slug>.js` | The places of that story, and which board happens where |
+| `js/props.js` | Objects built from the words in a board's `scene.key_objects` |
+| `js/walk.js` | Walking, looking, headset controls |
+| `js/page.js` | The standing pages and the fading words |
+| `js/narrator.js`, `js/sound.js` | The reading voice and the ambience |
+| `vendor/` | three.js 0.187.0 (MIT) and two Goudy typefaces (SIL OFL) |
+
+## Add a story
+
+1. Put its text at `stories/<slug>/story.json`. The top level has `slug`, `title`, `author`, `year`, `source_url` and `boards`. Each board has `id`, `heading`, `text`, `verbatim` (exact quotations that appear inside `text`), `narration`, `scene` (`setting`, `mood`, `light`, `sounds`, `key_objects`) and, if you like, `chapter`.
+2. Add an entry to `stories/index.json`.
+3. Set its `world` to an existing one, or write a new file in `js/worlds/` and list it in `WORLDS` in `js/app.js`. Boards that a world doesn't list are placed from the words of their scene.
+
+A board can also have `audio`, the path of a recording. The narrator plays it instead of the browser's own voice.

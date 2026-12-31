@@ -1,0 +1,14 @@
+{
+  "stories": [
+    {
+      "slug": "war-in-heaven",
+      "title": "War in Heaven",
+      "author": "Charles Williams",
+      "year": 1930,
+      "world": "war-in-heaven",
+      "cover": "img/war-in-heaven.jpg",
+      "thumb": "img/war-in-heaven-door.jpg",
+      "blurb": "A dead man lies under a desk in a London publisher’s office. In a country church, an old silver cup stands forgotten in a chest. Walk from one to the other, and read the story as you go."
+    }
+  ]
+}

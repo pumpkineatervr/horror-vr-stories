@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Haunt Story VR</title>
+<meta name="claude:search" content="A website of classic horror books as walks in 3D and web VR. You open a story and walk through its places, passing large pages that tell the book in its own abridged words, with an optional narrator and words that drift away. Dark, candlelit and bookish, like a haunted walking simulator.">
+<meta name="description" content="Classic horror books you can walk through, in a browser or a VR headset.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Haunt Story VR">
+<meta property="og:description" content="Classic horror books you can walk through, in a browser or a VR headset.">
+<link rel="icon" href="img/icon.svg">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+</head>
+<body>
+<main id="home">
+  <header class="hero">
+    <img id="cover" src="img/war-in-heaven.jpg" alt="A moonlit lane between bare trees, leading to a dark house with two lit windows">
+    <p class="brand">Haunt Story VR</p>
+    <div class="card">
+      <h1 id="name">War in Heaven</h1>
+      <p id="by">Charles Williams, 1930</p>
+      <p id="blurb">A dead man lies under a desk in a London publisher’s office. In a country church, an old silver cup stands forgotten in a chest. Walk from one to the other, and read the story as you go.</p>
+      <a id="enter" class="go" href="#war-in-heaven">Walk into the story</a>
+    </div>
+  </header>
+  <section>
+    <h2>Stories</h2>
+    <ul id="shelf"></ul>
+  </section>
+  <section class="how">
+    <h2>How a walk works</h2>
+    <dl>
+      <div><dt>On a computer</dt><dd>Press the space bar to walk to the next page, or hold W to stroll. Drag to look around.</dd></div>
+      <div><dt>On a phone</dt><dd>Tap Walk on. Drag to look around.</dd></div>
+      <div><dt>In a headset</dt><dd>Open this site in the headset’s browser, enter a story and choose Enter VR. Pull the trigger, or pinch, to walk on. The buttons at your waist do the rest.</dd></div>
+      <div><dt>Narrator and words</dt><dd>Turn the narrator on to have each page read to you. With fading words on, the ink lifts off the page and drifts into the dark behind you.</dd></div>
+    </dl>
+    <p>The pages are abridged from the books and keep to their language. Lines in red are the author’s exact words.</p>
+  </section>
+</main>
+<div id="walk" hidden>
+  <canvas id="view"></canvas>
+  <div id="loading"><p>Opening the story</p></div>
+  <nav class="top"><button id="exit">Stories</button><span></span><button id="voice" aria-pressed="false">Narrator</button><button id="fade" aria-pressed="true">Fading words</button><button id="sound" aria-pressed="true">Sound</button><button id="text" aria-label="Read as text">Text</button><button id="vr">Enter VR</button></nav>
+  <p id="note" role="status" hidden></p>
+  <nav class="foot"><button id="back">Back</button><select id="stops" aria-label="Go to a page"></select><button id="next">Walk on</button></nav>
+  <p id="say" aria-live="polite"></p>
+  <dialog id="words"><h2></h2><div></div><footer><a id="source" target="_blank" rel="noopener">Full text of the book</a><button id="shut">Close</button></footer></dialog>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

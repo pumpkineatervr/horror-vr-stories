@@ -1,0 +1,1213 @@
+{
+  "slug": "war-in-heaven",
+  "title": "War in Heaven",
+  "author": "Charles Williams",
+  "year": 1930,
+  "source_url": "https://gutenberg.net.au/ebooks06/0601451h.html",
+  "status": "complete",
+  "boards": [
+    {
+      "id": "the-corpse",
+      "chapter": 1,
+      "heading": "The Prelude",
+      "text": "The telephone bell was ringing wildly, but without result, since there was no-one in the room but the corpse.\n\nLionel Rackstraw, strolling back from lunch, took up the receiver. He remarked, as he did so, the boots and trousered legs sticking out from the large knee-hole table at which he worked.\n\n\"Shall you be long?\" he said into the space between the legs and the central top drawer.\n\nNo voice replied. He went round to the darker side of the table, stood up, and went on to himself: \"Damn it all, is he dead?\" and thought at once that he might be.",
+      "verbatim": [
+        "The telephone bell was ringing wildly, but without result, since there was no-one in the room but the corpse.",
+        "the boots and trousered legs sticking out from the large knee-hole table at which he worked",
+        "\"Shall you be long?\" he said into the space between the legs and the central top drawer",
+        "No voice replied",
+        "\"Damn it all, is he dead?\" and thought at once that he might be."
+      ],
+      "narration": "The telephone bell was ringing wildly, but without result, since there was no-one in the room but the corpse. Lionel Rackstraw, strolling back from lunch, took up the receiver. He remarked, as he did so, the boots and trousered legs sticking out from the large knee-hole table at which he worked. \"Shall you be long?\" he said into the space between the legs and the central top drawer. No voice replied. He went round to the darker side of the table, stood up, and went on to himself: \"Damn it all, is he dead?\" and thought at once that he might be.",
+      "scene": {
+        "setting": "A 1930 London publisher's office, one narrow room off a long corridor. A heavy knee-hole desk stands across the path, with boots showing beneath it.",
+        "mood": "Dry, ordinary, and suddenly wrong.",
+        "light": "Flat early-afternoon daylight from one window; deep shadow under the desk.",
+        "sounds": [
+          "an old telephone bell ringing on and on",
+          "muffled typewriters",
+          "London traffic below"
+        ],
+        "key_objects": [
+          "knee-hole desk",
+          "boots and trousered legs",
+          "1930 desk telephone",
+          "stacks of proofs",
+          "hat and gloves on a shelf"
+        ]
+      }
+    },
+    {
+      "id": "the-cord",
+      "chapter": 1,
+      "heading": "A Piece of Stout Cord",
+      "text": "He was a little man, in the usual not very fresh clothes of the lower middle class; his bowler hat had been crushed in under the desk; his pockets contained nothing but a cheap watch, a few coppers, and some silver. Papers he appeared to have none. Around his neck was a piece of stout cord, deeply embedded in the flesh.\n\nNo one in the building knew him. Anyone might have come in from the street. \"There's nothing to prevent anyone coming in,\" said the inspector.\n\n\"But they don't,\" said Persimmons, the publisher.\n\n\"But they have,\" said Colquhoun. \"It's the unexpected that happens.\"",
+      "verbatim": [
+        "He was a little man, in the usual not very fresh clothes of the lower middle class; his bowler hat had been crushed in under the desk; his pockets contained nothing but a cheap watch, a few coppers, and some silver",
+        "Around his neck was a piece of stout cord, deeply embedded in the flesh.",
+        "\"But they don't,\" said Persimmons",
+        "\"But they have,\" said Colquhoun. \"It's the unexpected that happens."
+      ],
+      "narration": "He was a little man, in the usual not very fresh clothes of the lower middle class; his bowler hat had been crushed in under the desk; his pockets contained nothing but a cheap watch, a few coppers, and some silver. Papers he appeared to have none. Around his neck was a piece of stout cord, deeply embedded in the flesh. No one in the building knew him. Anyone might have come in from the street. \"There's nothing to prevent anyone coming in,\" said the inspector. \"But they don't,\" said Persimmons, the publisher. \"But they have,\" said Colquhoun. \"It's the unexpected that happens.\"",
+      "scene": {
+        "setting": "The corridor outside the office, lined with half-open doors. A glass front door at the far end reflects itself many times over.",
+        "mood": "Clinical and uneasy; every door could have let someone in.",
+        "light": "Dull electric bulbs, with fractured reflections from the glass door.",
+        "sounds": [
+          "police boots on stairs",
+          "a murmuring crowd outside",
+          "a door clicking shut"
+        ],
+        "key_objects": [
+          "crushed bowler hat",
+          "cheap watch and coppers",
+          "length of cord",
+          "many-panelled glass door"
+        ]
+      }
+    },
+    {
+      "id": "poisonous-universe",
+      "chapter": 2,
+      "heading": "The Evening in Tooting",
+      "text": "Lionel went home through the streets of Tooting to his wife Barbara and his small son Adrian. The faces he saw, the words he heard existed in an enormous void, and he dreaded even those he loved.\n\nHe wondered whether all food, and all other things also, were not in themselves poisonous; was there not in the nature of things some venom which nourished while it tormented?\n\nWhat mightn't be true, in this terrifying and obscene universe?\n\nThen he caught Barbara's hand in his own, and felt as if his body at least was sane, whatever his mind might be. After all, the universe had produced Barbara. And Adrian.",
+      "verbatim": [
+        "The faces he saw, the words he heard existed in an enormous void",
+        "was there not in the nature of things some venom which nourished while it tormented",
+        "What mightn't be true, in this terrifying and obscene universe?",
+        "and felt as if his body at least was sane, whatever his mind might be. After all, the universe had produced Barbara. And Adrian"
+      ],
+      "narration": "Lionel went home through the streets of Tooting to his wife Barbara and his small son Adrian. The faces he saw, the words he heard existed in an enormous void, and he dreaded even those he loved. He wondered whether all food, and all other things also, were not in themselves poisonous; was there not in the nature of things some venom which nourished while it tormented? What mightn't be true, in this terrifying and obscene universe? Then he caught Barbara's hand in his own, and felt as if his body at least was sane, whatever his mind might be. After all, the universe had produced Barbara. And Adrian.",
+      "scene": {
+        "setting": "A suburban street at dusk that opens into a small kitchen. The street has no visible end; the houses float a little apart from each other.",
+        "mood": "Dread that finds one warm place to stand.",
+        "light": "Blue dusk and black void, with one amber kitchen window.",
+        "sounds": [
+          "distant trams",
+          "hollow footsteps",
+          "a child playing trains"
+        ],
+        "key_objects": [
+          "toy train on the kitchen floor",
+          "evening newspaper with the murder headline",
+          "armchair",
+          "supper plate left untouched"
+        ]
+      }
+    },
+    {
+      "id": "i-want-the-graal",
+      "chapter": 2,
+      "heading": "Father and Son",
+      "text": "In an Ealing flat the elder Mr. Persimmons, Gregory, lay back watching his son Stephen with amused eyes.\n\n\"I wanted to kill a man, and your place seemed to me as good as any and better than most. So it was, it seems.\"\n\nStephen could not tell whether he meant it. \"I think you want to drive me mad too,\" he said.\n\nThe door shut behind his son, but Gregory went on still aloud. \"The wizards were burned, they went to be burned, they hurried. Is there a need still? Must the wizard be an outcast like the saint? Or am I only tired? I want another child. And I want the Graal.\"",
+      "verbatim": [
+        "I wanted to kill a man, and your place seemed to me as good as any and better than most. So it was, it seems.",
+        "\"I think you want to drive me mad too,\" he said.",
+        "\"The wizards were burned, they went to be burned, they hurried. Is there a need still? Must the wizard be an outcast like the saint? Or am I only tired? I want another child. And I want the Graal.\""
+      ],
+      "narration": "In an Ealing flat the elder Mr. Persimmons, Gregory, lay back watching his son Stephen with amused eyes. \"I wanted to kill a man, and your place seemed to me as good as any and better than most. So it was, it seems.\" Stephen could not tell whether he meant it. \"I think you want to drive me mad too,\" he said. The door shut behind his son, but Gregory went on still aloud. \"The wizards were burned, they went to be burned, they hurried. Is there a need still? Must the wizard be an outcast like the saint? Or am I only tired? I want another child. And I want the Graal.\"",
+      "scene": {
+        "setting": "A comfortable sitting-room with a deep armchair turned toward the fire. The occupant is only a large, heavy outline.",
+        "mood": "Cosy, mocking, murderous.",
+        "light": "Low red firelight from one side; the face stays in shadow.",
+        "sounds": [
+          "fire settling",
+          "a slow clock",
+          "a soft chuckle",
+          "a door closing"
+        ],
+        "key_objects": [
+          "armchair with a large seated silhouette",
+          "fireplace",
+          "a balance sheet",
+          "a window onto the night"
+        ]
+      }
+    },
+    {
+      "id": "page-218",
+      "chapter": 3,
+      "heading": "The Paragraph on Page 218",
+      "text": "Four days later Gregory met Adrian in the office. He dropped on one knee to greet him, and when he stood up again he kept his eyes fixed on Adrian. \"What a delightful child!\" he said.\n\nHe had come to see one paragraph struck out of a book. But across the corridor a visitor, the Archdeacon of Fardles, was already reading it in an uncorrected proof: the reputed Graal rests at present in the parish church of Fardles.\n\n\"Dear me!\" the Archdeacon said; and, \"Yes, that was the paragraph,\" said Mr. Gregory Persimmons; and for a moment there was silence in both offices.",
+      "verbatim": [
+        "he kept his eyes fixed on Adrian",
+        "\"What a delightful child!",
+        "rests at present in the parish church of Fardles",
+        "\"Dear me!\" the Archdeacon said; and, \"Yes, that was the paragraph,\" said Mr. Gregory Persimmons; and for a moment there was silence in both offices."
+      ],
+      "narration": "Four days later Gregory met Adrian in the office. He dropped on one knee to greet him, and when he stood up again he kept his eyes fixed on Adrian. \"What a delightful child!\" he said. He had come to see one paragraph struck out of a book. But across the corridor a visitor, the Archdeacon of Fardles, was already reading it in an uncorrected proof: the reputed Graal rests at present in the parish church of Fardles. \"Dear me!\" the Archdeacon said; and, \"Yes, that was the paragraph,\" said Mr. Gregory Persimmons; and for a moment there was silence in both offices.",
+      "scene": {
+        "setting": "Two facing offices with the corridor between them, both doors open, so the walker passes between the two readers.",
+        "mood": "Quiet coincidence with a trap in it.",
+        "light": "Late June sun slanting through both rooms; the page itself is slightly brighter than it should be.",
+        "sounds": [
+          "a page turning on the left",
+          "a page turning on the right",
+          "then silence"
+        ],
+        "key_objects": [
+          "two copies of the same proof sheet",
+          "a red-ink deletion line",
+          "the number 218",
+          "a child's date-stamp"
+        ]
+      }
+    },
+    {
+      "id": "the-chalice",
+      "chapter": 4,
+      "heading": "The Vessel in the Sacristy",
+      "text": "The Archdeacon went into his small Norman church, lifted an old, unused chalice from its chest, and set it upon the altar.\n\nIt was old enough, that appeared certain; it was plain enough too, almost severe. It was of silver, so far as he could tell, slightly dented here and there.\n\n\"Ah, fair sweet Lord,\" he said half-aloud, \"let me keep this Thy vessel, if it be Thy vessel; for love's sake, fair Lord, if Thou hast held it in Thy hands, let me take it into mine. And, if not, let me be courteous still to it for Thy sake, courteous Lord; since this might well have been that, and that was touched by Thee.\"",
+      "verbatim": [
+        "set it upon the altar",
+        "It was old enough, that appeared certain; it was plain enough too, almost severe.",
+        "\"Ah, fair sweet Lord,\" he said half-aloud, \"let me keep this Thy vessel, if it be Thy vessel; for love's sake, fair Lord, if Thou hast held it in Thy hands, let me take it into mine. And, if not, let me be courteous still to it for Thy sake, courteous Lord; since this might well have been that, and that was touched by Thee.\""
+      ],
+      "narration": "The Archdeacon went into his small Norman church, lifted an old, unused chalice from its chest, and set it upon the altar. It was old enough, that appeared certain; it was plain enough too, almost severe. It was of silver, so far as he could tell, slightly dented here and there. \"Ah, fair sweet Lord,\" he said half-aloud, \"let me keep this Thy vessel, if it be Thy vessel; for love's sake, fair Lord, if Thou hast held it in Thy hands, let me take it into mine. And, if not, let me be courteous still to it for Thy sake, courteous Lord; since this might well have been that, and that was touched by Thee.\"",
+      "scene": {
+        "setting": "The nave of a small Norman country church, with round arches and white-washed walls. The path runs up the aisle to the altar.",
+        "mood": "Stillness, courtesy, hidden power.",
+        "light": "Cool stone shadow, with one shaft of clear daylight on the altar.",
+        "sounds": [
+          "birdsong through an open door",
+          "a single held note at the edge of hearing",
+          "footsteps on stone"
+        ],
+        "key_objects": [
+          "plain dented silver chalice about sixteen inches high with a single line below the rim",
+          "altar",
+          "antique chest",
+          "graveyard seen through the door"
+        ]
+      }
+    },
+    {
+      "id": "broken-door",
+      "chapter": 4,
+      "heading": "The First Attempt",
+      "text": "Gregory Persimmons, who had just bought the great house near by, came to the garden gate and offered to buy the chalice. The Archdeacon would not sell.\n\nNext morning the church door hung open and wrenched from the lock, wrenched and broken and pushed back against the other wall. A gold chalice was gone. The old one was safe at the rectory.\n\n\"Neither is this Thou,\" he said aloud, lifting it from its place.\n\nHe set out to carry it to the bank. A motor-car came quietly round the curve of the road. He heard a faint voice calling: \"Archdeacon! Archdeacon!\" felt a sudden crash on the back of his head, and entered unconsciousness.",
+      "verbatim": [
+        "hung open and wrenched from the lock, wrenched and broken and pushed back against the other wall",
+        "\"Neither is this Thou,\" he said aloud",
+        "heard a faint voice calling: \"Archdeacon! Archdeacon!\" felt a sudden crash on the back of his head, and entered unconsciousness."
+      ],
+      "narration": "Gregory Persimmons, who had just bought the great house near by, came to the garden gate and offered to buy the chalice. The Archdeacon would not sell. Next morning the church door hung open and wrenched from the lock, wrenched and broken and pushed back against the other wall. A gold chalice was gone. The old one was safe at the rectory. \"Neither is this Thou,\" he said aloud, lifting it from its place. He set out to carry it to the bank. A motor-car came quietly round the curve of the road. He heard a faint voice calling: \"Archdeacon! Archdeacon!\" felt a sudden crash on the back of his head, and entered unconsciousness.",
+      "scene": {
+        "setting": "The ruined church porch, then a country lane running into a copse where four roads meet.",
+        "mood": "Desecration, then ambush in broad daylight.",
+        "light": "Grey early morning at the porch; dappled green in the copse; a sudden cut to black at the last line.",
+        "sounds": [
+          "broken door creaking",
+          "a quiet motor engine",
+          "a faint voice calling",
+          "one dull blow, then silence"
+        ],
+        "key_objects": [
+          "wrenched church door",
+          "toppled candlesticks and torn altar frontal",
+          "leather case",
+          "1930 motor-car"
+        ]
+      }
+    },
+    {
+      "id": "the-chemists-shop",
+      "chapter": 5,
+      "heading": "The Chemist's Shop",
+      "text": "Gregory had taken the chalice in his car. Now he went to Lord Mayor Street, one of those sudden terraces of slime which hang over the pit of hell, and pushed open the door of a chemist's shop. A Greek lounged behind the counter.\n\n\"Out of the way? Nothing's out of the way.\"\n\n\"Out of the ordinary way,\" Gregory said quickly and softly, \"the way everyone goes.\"\n\n\"They go nowhere,\" the Greek said.\n\n\"But I go,\" Persimmons answered.\n\nThe Greek pushed across a little cardboard box of ointment. \"There comes a time when there is nothing left but time—nothing. Take it if you like.\"\n\nThe door would not open again. He pulled and pushed and struggled with it, and the Greek watched him with a faint smile. Outside it had begun to rain.",
+      "verbatim": [
+        "one of those sudden terraces of slime which hang over the pit of hell",
+        "\"Out of the way?",
+        "Nothing's out of the way.\"",
+        "\"Out of the ordinary way,\" Gregory said quickly and softly, \"the way everyone goes.\"",
+        "\"They go nowhere,\" the Greek said.",
+        "\"But I go,\" Persimmons answered",
+        "\"There comes a time when there is nothing left but time—nothing. Take it if you like.\"",
+        "He pulled and pushed and struggled with it, and the Greek watched him with a faint smile. Outside it had begun to rain."
+      ],
+      "narration": "Gregory had taken the chalice in his car. Now he went to Lord Mayor Street, one of those sudden terraces of slime which hang over the pit of hell, and pushed open the door of a chemist's shop. A Greek lounged behind the counter. \"Out of the way? Nothing's out of the way.\" \"Out of the ordinary way,\" Gregory said quickly and softly, \"the way everyone goes.\" \"They go nowhere,\" the Greek said. \"But I go,\" Persimmons answered. The Greek pushed across a little cardboard box of ointment. \"There comes a time when there is nothing left but time—nothing. Take it if you like.\" The door would not open again. He pulled and pushed and struggled with it, and the Greek watched him with a faint smile. Outside it had begun to rain.",
+      "scene": {
+        "setting": "A decaying North London terrace of three shops, then the cramped interior of the last one. The door behind the walker sticks shut.",
+        "mood": "Weariness so complete that it is frightening.",
+        "light": "Thin grey daylight through cracked, dirty glass; the back of the shop is unlit.",
+        "sounds": [
+          "children playing far off",
+          "the door shutting with a crash",
+          "rain starting",
+          "a drawer sliding open"
+        ],
+        "key_objects": [
+          "badly mended shop window",
+          "dusty packets of soap",
+          "counter",
+          "small greasy cardboard box",
+          "motionless shopkeeper"
+        ]
+      }
+    },
+    {
+      "id": "the-ointment",
+      "chapter": 6,
+      "heading": "The Anointing",
+      "text": "It was a little after midnight, and, as he glanced out of the window, he saw a clear sky with a few stars and the full moon contemplating him.\n\nGregory opened the small greasy box. There arose from it a faint odour, finding in it the promise of some complete decay.\n\nHe touched the ointment with his fingers. It seemed almost to suck itself upward round them as he did so. All the while he anointed himself his voice kept up a slow crooning, pronouncing what seemed hierarchic titles.\n\nHe stretched himself on the bed, his face towards the closed window and the enlarging moon. Silent and grotesque he lay, and the secret processes of the night began.",
+      "verbatim": [
+        "It was a little after midnight, and, as he glanced out of the window, he saw a clear sky with a few stars and the full moon contemplating him.",
+        "finding in it the promise of some complete decay",
+        "It seemed almost to suck itself upward round them as he did so.",
+        "his voice kept up a slow crooning",
+        "Silent and grotesque he lay, and the secret processes of the night began."
+      ],
+      "narration": "It was a little after midnight, and, as he glanced out of the window, he saw a clear sky with a few stars and the full moon contemplating him. Gregory opened the small greasy box. There arose from it a faint odour, finding in it the promise of some complete decay. He touched the ointment with his fingers. It seemed almost to suck itself upward round them as he did so. All the while he anointed himself his voice kept up a slow crooning, pronouncing what seemed hierarchic titles. He stretched himself on the bed, his face towards the closed window and the enlarging moon. Silent and grotesque he lay, and the secret processes of the night began.",
+      "scene": {
+        "setting": "A locked upper bedroom in a great house. The window is far too large and the moon fills it. Show Gregory only as a shadow on the wall.",
+        "mood": "Private ritual, sweet and rotten.",
+        "light": "Cold full moonlight, swelling slowly as the board is read.",
+        "sounds": [
+          "low crooning chant",
+          "a clock past midnight",
+          "the chant thinning into a hum"
+        ],
+        "key_objects": [
+          "small box of pinkish ointment",
+          "enormous moon",
+          "bed",
+          "faint chalk-like pentagon on the floor"
+        ]
+      }
+    },
+    {
+      "id": "the-sabbath",
+      "chapter": 6,
+      "heading": "The Sabbath",
+      "text": "And now he was descending; lower and lower, into a darker and more heavy atmosphere.\n\nHe was hungry—but not for food; he was thirsty—but not for drink; he was filled with passion—but not for flesh. Beneath all the little cares and whims of mankind the tides of that ocean swung. And yet one little thing was needed and he had it not.\n\nFrom the shadowy and forgotten world the memory of the child Adrian floated into him, and he knew that this was what was needed. He offered it to the secret and infernal powers; and at the moment when Adrian far away in London stirred in his sleep with a moan a like moan broke out in another chamber.\n\nHe existed supernaturally, and in Hell...",
+      "verbatim": [
+        "And now he was descending; lower and lower, into a darker and more heavy atmosphere.",
+        "He was hungry—but not for food; he was thirsty—but not for drink; he was filled with passion—but not for flesh.",
+        "And yet one little thing was needed and he had it not",
+        "From the shadowy and forgotten world the memory of the child Adrian floated into him, and he knew that this was what was needed.",
+        "and at the moment when Adrian far away in London stirred in his sleep with a moan a like moan broke out in another chamber",
+        "He existed supernaturally, and in Hell..."
+      ],
+      "narration": "And now he was descending; lower and lower, into a darker and more heavy atmosphere. He was hungry—but not for food; he was thirsty—but not for drink; he was filled with passion—but not for flesh. Beneath all the little cares and whims of mankind the tides of that ocean swung. And yet one little thing was needed and he had it not. From the shadowy and forgotten world the memory of the child Adrian floated into him, and he knew that this was what was needed. He offered it to the secret and infernal powers; and at the moment when Adrian far away in London stirred in his sleep with a moan a like moan broke out in another chamber. He existed supernaturally, and in Hell...",
+      "scene": {
+        "setting": "The walkway leaves the room and slopes down through black space. Far-off figures turn in a slow, enormous dance and never come close.",
+        "mood": "Falling, hunger, and terrible invitation.",
+        "light": "Near-black, with a dull red heat below and brief sparks of distant dancers. At the last line everything goes cold blue.",
+        "sounds": [
+          "deep rushing tide",
+          "many distant voices",
+          "a rising roar",
+          "a child's sleeping moan",
+          "sudden silence"
+        ],
+        "key_objects": [
+          "descending path",
+          "ring of far dancers",
+          "an empty throne",
+          "a small sleeping child's silhouette, lit softly and unharmed"
+        ]
+      }
+    },
+    {
+      "id": "fair-sweet-destiny",
+      "chapter": 7,
+      "heading": "The Masks at Cully",
+      "text": "The Archdeacon, recovered, was invited to see Gregory's collection. In the gallery hung Chinese masks. The talk was of gods.\n\n\"He may defy and deny him for ever,\" said Gregory.\n\n\"You can defy and deny the air you breathe or the water you drink,\" the Archdeacon answered comfortably. \"But if you do you die.\"\n\nHe feigned a sickness, and was shown to a little room. In a corner behind the door the Graal lay on its side. He could not hope to carry it away. He laid the chalice where he had found it, and said in his heart: \"Fair sweet Destiny, draw all men to the most happy knowledge of Thee.\"",
+      "verbatim": [
+        "\"You can defy and deny the air you breathe or the water you drink,\" the Archdeacon answered comfortably. \"But if you do you die.",
+        "In a corner behind the door the Graal lay on its side.",
+        "\"Fair sweet Destiny, draw all men to the most happy knowledge of Thee.\""
+      ],
+      "narration": "The Archdeacon, recovered, was invited to see Gregory's collection. In the gallery hung Chinese masks. The talk was of gods. \"He may defy and deny him for ever,\" said Gregory. \"You can defy and deny the air you breathe or the water you drink,\" the Archdeacon answered comfortably. \"But if you do you die.\" He feigned a sickness, and was shown to a little room. In a corner behind the door the Graal lay on its side. He could not hope to carry it away. He laid the chalice where he had found it, and said in his heart: \"Fair sweet Destiny, draw all men to the most happy knowledge of Thee.\"",
+      "scene": {
+        "setting": "A long upstairs gallery in a rich, rambling house, hung with masks on both sides, with one small half-open door at the end.",
+        "mood": "Polite conversation with an enemy; watched from every wall.",
+        "light": "Warm evening lamps; the masks' eyes catch the light as the walker passes. The small room has a plain window.",
+        "sounds": [
+          "floorboards",
+          "a telephone ringing downstairs",
+          "low conversation",
+          "breathing behind a door"
+        ],
+        "key_objects": [
+          "rows of long-moustached Chinese masks",
+          "suit of armour",
+          "bookcases",
+          "chalice lying on its side in a corner"
+        ]
+      }
+    },
+    {
+      "id": "adrian-adrian",
+      "chapter": 7,
+      "heading": "The Circle and the Cup",
+      "text": "That night Gregory set the Graal between two candlesticks, filled it with wine, and closed the circle, drawing the rod slowly as if with an effort against the path of the sun.\n\nAlmost an hour had passed before those eyes, seeming to stir of their own volition, lowered themselves from the darkness of the room to the Graal. \"Adrian, Adrian, Adrian...\"\n\nFaint, but certain, the mist rose from the wine. \"Adrian, it is I who speak, image to image, through this shadow of thee to thee. Adrian, well met. Know me again, O soul, and know me thy friend and master.\"\n\nHe took the chalice, and drank. The candles had burned half an inch more towards their sockets before, very wearily, he arose and extinguished them.",
+      "verbatim": [
+        "drawing the rod slowly as if with an effort against the path of the sun",
+        "Almost an hour had passed before those eyes, seeming to stir of their own volition, lowered themselves from the darkness of the room to the Graal",
+        "\"Adrian, Adrian, Adrian...\"",
+        "\"Adrian, it is I who speak, image to image, through this shadow of thee to thee. Adrian, well met. Know me again, O soul, and know me thy friend and master.",
+        "The candles had burned half an inch more towards their sockets before, very wearily, he arose and extinguished them."
+      ],
+      "narration": "That night Gregory set the Graal between two candlesticks, filled it with wine, and closed the circle, drawing the rod slowly as if with an effort against the path of the sun. Almost an hour had passed before those eyes, seeming to stir of their own volition, lowered themselves from the darkness of the room to the Graal. \"Adrian, Adrian, Adrian...\" Faint, but certain, the mist rose from the wine. \"Adrian, it is I who speak, image to image, through this shadow of thee to thee. Adrian, well met. Know me again, O soul, and know me thy friend and master.\" He took the chalice, and drank. The candles had burned half an inch more towards their sockets before, very wearily, he arose and extinguished them.",
+      "scene": {
+        "setting": "A bare inner room. A white circle is drawn round a low pedestal with a stone slab. The path passes just outside the circle.",
+        "mood": "Slow, exact, blasphemous reverence.",
+        "light": "Two steady candles. A pale mist over the cup gives its own weak light, then the candles go out.",
+        "sounds": [
+          "murmured Latin",
+          "a rod drawn along the floor",
+          "the name whispered three times",
+          "two candles pinched out"
+        ],
+        "key_objects": [
+          "white chalk circle",
+          "stone slab",
+          "two candlesticks",
+          "the Graal filled with dark wine",
+          "mist that almost forms a child's face",
+          "short rod"
+        ]
+      }
+    },
+    {
+      "id": "sewer-for-the-stars",
+      "chapter": 8,
+      "heading": "A Shed in the Rain",
+      "text": "Kenneth Mornington, a publisher's clerk and the Archdeacon's friend, ran for shelter from the rain and landed in a puddle.\n\n\"Oh, damn and blast!\" he cried with a great voice. \"Why was this bloody world created?\"\n\n\"As a sewer for the stars,\" a voice in front of him said. \"Alternatively, to know God and to glorify Him for ever.\"\n\nThe stranger was a poet, and a Duke.\n\nAt the Rectory Kenneth heard the whole story. The Black Mass, he said, was nonsense.\n\n\"The Black Mass is all nonsense, of course,\" the Archdeacon said; \"but nonsense, after all, does exist. And minds can get drunk with nonsense.\"",
+      "verbatim": [
+        "\"Oh, damn and blast!\" he cried with a great voice. \"Why was this bloody world created?\"",
+        "\"As a sewer for the stars,\" a voice in front of him said. \"Alternatively, to know God and to glorify Him for ever.\"",
+        "\"The Black Mass is all nonsense, of course,\" the Archdeacon said; \"but nonsense, after all, does exist. And minds can get drunk with nonsense.\""
+      ],
+      "narration": "Kenneth Mornington, a publisher's clerk and the Archdeacon's friend, ran for shelter from the rain and landed in a puddle. \"Oh, damn and blast!\" he cried with a great voice. \"Why was this bloody world created?\" \"As a sewer for the stars,\" a voice in front of him said. \"Alternatively, to know God and to glorify Him for ever.\" The stranger was a poet, and a Duke. At the Rectory Kenneth heard the whole story. The Black Mass, he said, was nonsense. \"The Black Mass is all nonsense, of course,\" the Archdeacon said; \"but nonsense, after all, does exist. And minds can get drunk with nonsense.\"",
+      "scene": {
+        "setting": "A dark roadside shed in open country, then a Rectory garden seen beyond it through the rain.",
+        "mood": "Comic relief, friendship, and a warning underneath.",
+        "light": "Silver-grey rain light outside, deep brown shadow within; the garden beyond is brighter.",
+        "sounds": [
+          "steady rain on a tin roof",
+          "a splash",
+          "two men laughing",
+          "dripping leaves"
+        ],
+        "key_objects": [
+          "heap of stones",
+          "writing pad",
+          "puddle",
+          "garden chairs",
+          "church tower in the distance"
+        ]
+      }
+    },
+    {
+      "id": "it-is-the-cup",
+      "chapter": 9,
+      "heading": "It Is the Cup",
+      "text": "Gregory had set the chalice openly on a bracket in his hall. The Archdeacon came with Kenneth and the Chief Constable to look at it.\n\nFaintly again he heard the sound of music. It was music, but not yet music, or if music, then the music of movement itself. He felt himself part of a moving river, on a ripple of which the Graal was as a gleam of supernatural light.\n\n\"Yes,\" he said softly, \"it is the Cup.\"\n\nFrom its bracket the Graal shuddered forward in a movement of innocent distaste. They came together, and the Archdeacon, realizing with his whole mind what had happened, turned with unexpected fleetness and ran for the hall door.",
+      "verbatim": [
+        "Faintly again he heard the sound of music",
+        "It was music, but not yet music, or if music, then the music of movement itself",
+        "on a ripple of which the Graal was as a gleam of supernatural light",
+        "\"Yes,\" he said softly, \"it is the Cup.\"",
+        "its bracket the Graal shuddered forward in a movement of innocent distaste.",
+        "the Archdeacon, realizing with his whole mind what had happened, turned with unexpected fleetness and ran for the hall door."
+      ],
+      "narration": "Gregory had set the chalice openly on a bracket in his hall. The Archdeacon came with Kenneth and the Chief Constable to look at it. Faintly again he heard the sound of music. It was music, but not yet music, or if music, then the music of movement itself. He felt himself part of a moving river, on a ripple of which the Graal was as a gleam of supernatural light. \"Yes,\" he said softly, \"it is the Cup.\" From its bracket the Graal shuddered forward in a movement of innocent distaste. They came together, and the Archdeacon, realizing with his whole mind what had happened, turned with unexpected fleetness and ran for the hall door.",
+      "scene": {
+        "setting": "The great hall of Cully with an open front door and a long drive beyond. The path runs from the bracket straight out to the light.",
+        "mood": "Rising delight that suddenly becomes a dash.",
+        "light": "Dim panelled hall; the cup gleams; brilliant August sun floods the doorway.",
+        "sounds": [
+          "faint music with no source",
+          "a held breath",
+          "running feet",
+          "men shouting"
+        ],
+        "key_objects": [
+          "chalice on a wall bracket at head height",
+          "Greek marble head",
+          "suit of armour",
+          "open door",
+          "motor-cars waiting at the gates"
+        ]
+      }
+    },
+    {
+      "id": "flight-of-the-graal",
+      "chapter": 9,
+      "heading": "The Flight",
+      "text": "\"Drive like hell,\" Kenneth said to the Duke as the Archdeacon reached the car.\n\nSo through the English roads the Graal was borne away in the care of a Duke, an Archdeacon, and a publisher's clerk, pursued by a country householder, the Chief Constable of a county, and a perplexed policeman. And these things also perhaps the angels desired to look into.\n\n\"I suppose you know what we're doing?\" asked the Duke.\n\n\"We're carrying the San Graal,\" Mornington said.\n\nBehind them came Gregory. It escaped, as a white hart of heaven, before the pursuing hounds—escaped for a while, but hardly, and with little hope.",
+      "verbatim": [
+        "\"Drive like hell,\" Kenneth said to the Duke as the Archdeacon reached the car",
+        "So through the English roads the Graal was borne away in the care of a Duke, an Archdeacon, and a publisher's clerk, pursued by a country householder, the Chief Constable of a county, and a perplexed policeman. And these things also perhaps the angels desired to look into.",
+        "\"I suppose you know what we're doing?\"",
+        "\"We're carrying the San Graal,\" Mornington said.",
+        "It escaped, as a white hart of heaven, before the pursuing hounds—escaped for a while, but hardly, and with little hope."
+      ],
+      "narration": "\"Drive like hell,\" Kenneth said to the Duke as the Archdeacon reached the car. So through the English roads the Graal was borne away in the care of a Duke, an Archdeacon, and a publisher's clerk, pursued by a country householder, the Chief Constable of a county, and a perplexed policeman. And these things also perhaps the angels desired to look into. \"I suppose you know what we're doing?\" asked the Duke. \"We're carrying the San Graal,\" Mornington said. Behind them came Gregory. It escaped, as a white hart of heaven, before the pursuing hounds—escaped for a while, but hardly, and with little hope.",
+      "scene": {
+        "setting": "A country road rushing past on both sides while the walkway stays still. Hedges give way to the first streets of London.",
+        "mood": "Exhilaration, farce, and real pursuit.",
+        "light": "Bright summer sun flickering through trees; long shadows from behind.",
+        "sounds": [
+          "1930 engine at full throttle",
+          "wind",
+          "shouting falling behind",
+          "a distant hunting horn"
+        ],
+        "key_objects": [
+          "open touring car",
+          "pursuing car's headlamps",
+          "hedgerows",
+          "a white hart running alongside for a moment"
+        ]
+      }
+    },
+    {
+      "id": "neither-is-this-thou",
+      "chapter": 10,
+      "heading": "Three Before the Graal",
+      "text": "In the Duke's London house they turned and looked at the Graal. The Duke knelt, and thought of kings and martyred priests. Kenneth saw the names of the old romances: They rose, they gleamed and flamed about the Divine hero.\n\nThe Archdeacon found no such help in the remembrances of kings or poets. He looked at the rapt faces of the young men; he looked at the vessel before him. \"Neither is this Thou,\" he breathed; and answered, \"Yet this also is Thou.\"\n\nAnd through that gate, upon those tides of retirement, creation moved. It was one o'clock. They were at the door when the priest glanced back, made a sudden run across the room and took the Graal up in his hands.",
+      "verbatim": [
+        "They rose, they gleamed and flamed about the Divine hero",
+        "The Archdeacon found no such help in the remembrances of kings or poets. He looked at the rapt faces of the young men; he looked at the vessel before him. \"Neither is this Thou,\" he breathed; and answered, \"Yet this also is Thou.\"",
+        "And through that gate, upon those tides of retirement, creation moved.",
+        "made a sudden run across the room and took the Graal up in his hands."
+      ],
+      "narration": "In the Duke's London house they turned and looked at the Graal. The Duke knelt, and thought of kings and martyred priests. Kenneth saw the names of the old romances: They rose, they gleamed and flamed about the Divine hero. The Archdeacon found no such help in the remembrances of kings or poets. He looked at the rapt faces of the young men; he looked at the vessel before him. \"Neither is this Thou,\" he breathed; and answered, \"Yet this also is Thou.\" And through that gate, upon those tides of retirement, creation moved. It was one o'clock. They were at the door when the priest glanced back, made a sudden run across the room and took the Graal up in his hands.",
+      "scene": {
+        "setting": "A panelled private study at night, high in a London mansion. The Graal stands alone on a table; its shadow contains tiny moving riders.",
+        "mood": "Awe, held very still, then alarm.",
+        "light": "Lamps lowered; a soft gold widening from the cup; the edges of the cup begin to blur.",
+        "sounds": [
+          "a clock striking one",
+          "distant plainchant",
+          "hoofbeats far away",
+          "a faint trembling hum"
+        ],
+        "key_objects": [
+          "the Graal on a table",
+          "open wall safe",
+          "bookshelves",
+          "three kneeling-places",
+          "portraits of ancestors"
+        ]
+      }
+    },
+    {
+      "id": "pray",
+      "chapter": 10,
+      "heading": "The Second Attempt",
+      "text": "It seemed to move in them like something alive. It quivered, it trembled; now here, now there, its thickness accumulated or faded.\n\n\"Something is going on,\" he said, almost harshly. \"I do not know what. It may be that God is dissolving it—but I think there is devilry. Make yourselves paths for the Will of God.\"\n\n\"Against what shall we pray?\" the Duke cried.\n\n\"Against nothing,\" the Archdeacon said. \"Pray that He who made the universe may sustain the universe, that in all things there may be delight in the justice of His will.\"\n\nYet the attack went on: to one a footstep, a whisper, a slight faint touch; to another a gentle laugh, a mockery, a reminder. Then the Graal was rigid and hard in his hands. \"It is done,\" he said.",
+      "verbatim": [
+        "It seemed to move in them like something alive.",
+        "It quivered, it trembled; now here, now there, its thickness accumulated or faded",
+        "\"Something is going on,\" he said, almost harshly. \"I do not know what. It may be that God is dissolving it—but I think there is devilry. Make yourselves paths for the Will of God.\"",
+        "\"Against what shall we pray?\" the Duke cried.",
+        "\"Against nothing,\" the Archdeacon said. \"Pray that He who made the universe may sustain the universe, that in all things there may be delight in the justice of His will.\"",
+        "Yet the attack went on: to one a footstep, a whisper, a slight faint touch; to another a gentle laugh, a mockery, a reminder",
+        "\"It is done,\" he said."
+      ],
+      "narration": "It seemed to move in them like something alive. It quivered, it trembled; now here, now there, its thickness accumulated or faded. \"Something is going on,\" he said, almost harshly. \"I do not know what. It may be that God is dissolving it—but I think there is devilry. Make yourselves paths for the Will of God.\" \"Against what shall we pray?\" the Duke cried. \"Against nothing,\" the Archdeacon said. \"Pray that He who made the universe may sustain the universe, that in all things there may be delight in the justice of His will.\" Yet the attack went on: to one a footstep, a whisper, a slight faint touch; to another a gentle laugh, a mockery, a reminder. Then the Graal was rigid and hard in his hands. \"It is done,\" he said.",
+      "scene": {
+        "setting": "The same study, but its walls have become a tower of pale stone built round the cup, with darkness pressing on every side.",
+        "mood": "Siege, met with complete stillness.",
+        "light": "Fine dark arrows strike the light around the cup and go out. The light steadies to plain lamplight at the end.",
+        "sounds": [
+          "low pressure like deep water",
+          "one soft footstep behind the walker",
+          "a gentle mocking laugh",
+          "then a long quiet breath"
+        ],
+        "key_objects": [
+          "the Graal with wavering, softening edges",
+          "encircling tower of translucent stone",
+          "arrows of shadow"
+        ]
+      }
+    },
+    {
+      "id": "possession-and-destruction",
+      "chapter": 11,
+      "heading": "They Build and We Destroy",
+      "text": "Before that night's attack, in the chemist's shop, a second man had joined the Greek. This was Manasseh, and it was he who meant to tear the Graal to less than dust.\n\n\"They build and we destroy. That's what levels us; that's what stops them. One day we shall destroy the world.\"\n\nGregory wished only to possess it. The Greek looked past them both.\n\n\"But in the end there is nothing at all but you and that which goes by. All things shall grow fainter, all desire cease in that sickness and the void that is about it.\"\n\n\"I am weary beyond all mortal weariness and my heart is sick and my eyes blind with the sight of the nothing through which we fall.\"",
+      "verbatim": [
+        "They build and we destroy. That's what levels us; that's what stops them. One day we shall destroy the world.",
+        "in the end there is nothing at all but you and that which goes by.",
+        "All things shall grow fainter, all desire cease in that sickness and the void that is about it.",
+        "\"I am weary beyond all mortal weariness and my heart is sick and my eyes blind with the sight of the nothing through which we fall."
+      ],
+      "narration": "Before that night's attack, in the chemist's shop, a second man had joined the Greek. This was Manasseh, and it was he who meant to tear the Graal to less than dust. \"They build and we destroy. That's what levels us; that's what stops them. One day we shall destroy the world.\" Gregory wished only to possess it. The Greek looked past them both. \"But in the end there is nothing at all but you and that which goes by. All things shall grow fainter, all desire cease in that sickness and the void that is about it.\" \"I am weary beyond all mortal weariness and my heart is sick and my eyes blind with the sight of the nothing through which we fall.\"",
+      "scene": {
+        "setting": "The chemist's shop again, but deeper than before. The shelves run back into emptiness and the counter floats over a drop.",
+        "mood": "Rage beside despair, and despair is the stronger.",
+        "light": "One dim unshaded bulb; beyond its reach the shop simply stops existing.",
+        "sounds": [
+          "fierce whispering",
+          "a slow, exhausted voice",
+          "bottles trembling on shelves",
+          "wind from below"
+        ],
+        "key_objects": [
+          "discoloured counter",
+          "medicine bottles",
+          "three silhouettes",
+          "an open book with a drawing of the chalice",
+          "the void behind the shelves"
+        ]
+      }
+    },
+    {
+      "id": "the-man-in-grey",
+      "chapter": 11,
+      "heading": "The Young Man in Grey",
+      "text": "On the drive at Cully Gregory met a stranger in grey, who moved one hand forward now and then as if to wave away some sort of slight unpleasantness.\n\n\"My servants shall throw you out,\" Gregory cried. \"I do not allow trespassers.\"\n\n\"You have no servants,\" the other said; \"you have only slaves and shadows. And only slaves can trespass, and they only among shadows.\"\n\n\"Why have you come to my house?\"\n\n\"I have not entered your house,\" the stranger answered, \"for the time is not yet. But it is not that which you should fear—it is the day when you shall enter mine.\"\n\n\"My name is John,\" he said, \"and you know some, I think, that know me.\"",
+      "verbatim": [
+        "as if to wave away some sort of slight unpleasantness",
+        "\"My servants shall throw you out,\" Gregory cried. \"I do not allow trespassers.\"",
+        "\"You have no servants,\" the other said; \"you have only slaves and shadows. And only slaves can trespass, and they only among shadows.\"",
+        "\"Why have you come to my house?\"",
+        "\"I have not entered your house,\" the stranger answered, \"for the time is not yet. But it is not that which you should fear—it is the day when you shall enter mine.\"",
+        "\"My name is John,\" he said, \"and you know some, I think, that know me.\""
+      ],
+      "narration": "On the drive at Cully Gregory met a stranger in grey, who moved one hand forward now and then as if to wave away some sort of slight unpleasantness. \"My servants shall throw you out,\" Gregory cried. \"I do not allow trespassers.\" \"You have no servants,\" the other said; \"you have only slaves and shadows. And only slaves can trespass, and they only among shadows.\" \"Why have you come to my house?\" \"I have not entered your house,\" the stranger answered, \"for the time is not yet. But it is not that which you should fear—it is the day when you shall enter mine.\" \"My name is John,\" he said, \"and you know some, I think, that know me.\"",
+      "scene": {
+        "setting": "A curving tree-lined drive in full sun. A young man in a grey suit stands exactly in the middle of the path.",
+        "mood": "Calm authority that makes the sunlight feel dangerous.",
+        "light": "Hard midday sun; the stranger casts no visible shadow.",
+        "sounds": [
+          "birdsong that stops",
+          "gravel underfoot",
+          "a light breeze with every movement of his hand"
+        ],
+        "key_objects": [
+          "young man in grey with gloves and walking-stick",
+          "great house behind",
+          "iron gates",
+          "shadows on the gravel shaped like servants"
+        ]
+      }
+    },
+    {
+      "id": "barbara",
+      "chapter": 11,
+      "heading": "The Scratch",
+      "text": "Gregory asked the Rackstraws to tea, and gave Adrian a new train. While mending it he let the metal slip, and a long scratch opened on Barbara's wrist. He held out a small round wooden box.\n\n\"What a funny smell!\" she said.\n\nHalf an hour slipped away. \"Lionel, Lionel, is that you? I'm fainting or something; I don't know where I am! Lionel!\"\n\n\"But, my darling, I'm here,\" he said, tortured beyond any of his own visionary fears. \"Can't you see me? Can't you feel me?\"\n\nHer feet leapt upon the carpet; her arms tossed themselves in time to unheard music.",
+      "verbatim": [
+        "\"What a funny smell!\" she said.",
+        "\"Lionel, Lionel, is that you? I'm fainting or something; I don't know where I am! Lionel!",
+        "\"But, my darling, I'm here,\" he said, tortured beyond any of his own visionary fears. \"Can't you see me? Can't you feel me?\"",
+        "her arms tossed themselves in time to unheard music."
+      ],
+      "narration": "Gregory asked the Rackstraws to tea, and gave Adrian a new train. While mending it he let the metal slip, and a long scratch opened on Barbara's wrist. He held out a small round wooden box. \"What a funny smell!\" she said. Half an hour slipped away. \"Lionel, Lionel, is that you? I'm fainting or something; I don't know where I am! Lionel!\" \"But, my darling, I'm here,\" he said, tortured beyond any of his own visionary fears. \"Can't you see me? Can't you feel me?\" Her feet leapt upon the carpet; her arms tossed themselves in time to unheard music.",
+      "scene": {
+        "setting": "A sunny upstairs sitting-room with a toy railway laid across the floor. As the walker follows the track, the room tilts and its walls draw away.",
+        "mood": "A family tea turned to helpless terror.",
+        "light": "Golden late afternoon, draining to a sickly greenish dusk.",
+        "sounds": [
+          "clockwork train running down",
+          "tea things",
+          "a woman calling a name from far off",
+          "faint wild dance music under it"
+        ],
+        "key_objects": [
+          "toy train and track",
+          "small round wooden box",
+          "white handkerchief",
+          "empty chair",
+          "dancing shadow on the wall"
+        ]
+      }
+    },
+    {
+      "id": "judas",
+      "chapter": 12,
+      "heading": "At the Window",
+      "text": "Barbara lay in a drugged stillness. Lionel looked out over the garden, and Gregory, entering softly, joined him to enjoy his pain. He had expected a door and found an iron barrier.\n\n\"There is no satisfaction and no delight that has not treachery within it,\" Lionel said. \"There is always Judas; the name of the world that none has dared to speak is Judas.\"\n\n\"There is a way to delight in horror,\" Gregory said.\n\n\"There is no way to delight in the horrible,\" Lionel answered. \"Let us pray only that immortality is a dream. But I don't suppose it is,\" he added coldly.\n\nGregory was suddenly conscious that he felt a trifle sick.",
+      "verbatim": [
+        "\"There is no satisfaction and no delight that has not treachery within it,\" Lionel said. \"There is always Judas; the name of the world that none has dared to speak is Judas.\"",
+        "\"There is a way to delight in horror,\" Gregory said.",
+        "\"There is no way to delight in the horrible,\" Lionel answered. \"Let us pray only that immortality is a dream. But I don't suppose it is,\" he added coldly.",
+        "Gregory was suddenly conscious that he felt a trifle sick."
+      ],
+      "narration": "Barbara lay in a drugged stillness. Lionel looked out over the garden, and Gregory, entering softly, joined him to enjoy his pain. He had expected a door and found an iron barrier. \"There is no satisfaction and no delight that has not treachery within it,\" Lionel said. \"There is always Judas; the name of the world that none has dared to speak is Judas.\" \"There is a way to delight in horror,\" Gregory said. \"There is no way to delight in the horrible,\" Lionel answered. \"Let us pray only that immortality is a dream. But I don't suppose it is,\" he added coldly. Gregory was suddenly conscious that he felt a trifle sick.",
+      "scene": {
+        "setting": "A tall open window above a moonlit garden, with a dim sickroom behind. Beyond the garden wall is a deep pit of smooth rock.",
+        "mood": "Despair so honest that evil is out of its depth.",
+        "light": "White moonlight on two still figures; one small lamp by the bed behind.",
+        "sounds": [
+          "night insects",
+          "shallow breathing",
+          "a match struck",
+          "silence between sentences"
+        ],
+        "key_objects": [
+          "open window",
+          "cigarette glow",
+          "bed with a sleeping form under a sheet",
+          "moon",
+          "smooth rock pit"
+        ]
+      }
+    },
+    {
+      "id": "the-edge",
+      "chapter": 12,
+      "heading": "The Edge",
+      "text": "Manasseh offered to heal Barbara. His price was the Graal. \"But this thing is more than the whole world,\" said the Duke. The Archdeacon brought it to Cully in a small black case. \"I would give up any relic, however wonderful, to save anyone an hour's neuralgia,\" he said.\n\nThen the shrieks began again, and Barbara was on the stairs. \"I can't stop! The edge, the edge!\"\n\nAnd then, at the very height of the agonizing moment, when it seemed that some immediate destruction must rend her whole being, of a sudden the voice faltered and stopped.\n\nManasseh had not touched her. The Archdeacon gave him the case. \"But no bargain yet brought anyone near to the Graal or to the heart of its Lord.\"",
+      "verbatim": [
+        "this thing is more than the whole world",
+        "I would give up any relic, however wonderful, to save anyone an hour's neuralgia",
+        "\"I can't stop! The edge, the edge!\"",
+        "And then, at the very height of the agonizing moment, when it seemed that some immediate destruction must rend her whole being, of a sudden the voice faltered and stopped.",
+        "\"But no bargain yet brought anyone near to the Graal or to the heart of its Lord.\""
+      ],
+      "narration": "Manasseh offered to heal Barbara. His price was the Graal. \"But this thing is more than the whole world,\" said the Duke. The Archdeacon brought it to Cully in a small black case. \"I would give up any relic, however wonderful, to save anyone an hour's neuralgia,\" he said. Then the shrieks began again, and Barbara was on the stairs. \"I can't stop! The edge, the edge!\" And then, at the very height of the agonizing moment, when it seemed that some immediate destruction must rend her whole being, of a sudden the voice faltered and stopped. Manasseh had not touched her. The Archdeacon gave him the case. \"But no bargain yet brought anyone near to the Graal or to the heart of its Lord.\"",
+      "scene": {
+        "setting": "The foot of a great staircase in the hall. The lower steps break off over a bottomless drop, which closes into solid floor as the board ends.",
+        "mood": "Panic at the brink, then unexplained peace.",
+        "light": "Violent flicker on the stairs; at the turning point a clear, even light from no visible source.",
+        "sounds": [
+          "a voice crying from above",
+          "running feet",
+          "everything stopping at once",
+          "one soft exhale"
+        ],
+        "key_objects": [
+          "broken-edged staircase",
+          "small black case",
+          "men with arms outstretched",
+          "clear light at the edge of the pit"
+        ]
+      }
+    },
+    {
+      "id": "the-ant",
+      "chapter": 13,
+      "heading": "An Ant in the Chalice",
+      "text": "Sir Giles Tumulty, who had studied evil all his life and believed in nothing, was leaving by the morning train. The stranger was at the station.\n\n\"Are you running away, Sir Giles?\" he said rather loudly.\n\n\"I am Prester John, I am the Graal and the Keeper of the Graal.\"\n\n\"It is a joyous thing to study the movements of men as you study insects under a stone, but you shall run a weary race when I and the heavens watch you and laugh at you and tease you to go a way that you would not. Then you shall scrabble in the universe as an ant against the smoothness of the inner side of the Graal, and none shall pick you out or deliver you for ever.\"",
+      "verbatim": [
+        "\"Are you running away, Sir Giles?\" he said rather loudly.",
+        "I am Prester John, I am the Graal and the Keeper of the Graal.",
+        "It is a joyous thing to study the movements of men as you study insects under a stone, but you shall run a weary race when I and the heavens watch you and laugh at you and tease you to go a way that you would not. Then you shall scrabble in the universe as an ant against the smoothness of the inner side of the Graal, and none shall pick you out or deliver you for ever."
+      ],
+      "narration": "Sir Giles Tumulty, who had studied evil all his life and believed in nothing, was leaving by the morning train. The stranger was at the station. \"Are you running away, Sir Giles?\" he said rather loudly. \"I am Prester John, I am the Graal and the Keeper of the Graal.\" \"It is a joyous thing to study the movements of men as you study insects under a stone, but you shall run a weary race when I and the heavens watch you and laugh at you and tease you to go a way that you would not. Then you shall scrabble in the universe as an ant against the smoothness of the inner side of the Graal, and none shall pick you out or deliver you for ever.\"",
+      "scene": {
+        "setting": "A small country railway station whose platform curves upward on all sides into smooth silver walls. The walker is standing inside the cup.",
+        "mood": "Mockery returned to the mocker; vertigo.",
+        "light": "Bright morning, reflected and doubled by curved silver. The rim is impossibly high above.",
+        "sounds": [
+          "steam engine idling",
+          "tiny scrabbling",
+          "a stern voice ringing while a porter lounges unhearing"
+        ],
+        "key_objects": [
+          "station bench and sign for Fardles",
+          "curved silver walls",
+          "distant rim of sky",
+          "a single ant",
+          "suitcase"
+        ]
+      }
+    },
+    {
+      "id": "the-gate",
+      "chapter": 13,
+      "heading": "To-night",
+      "text": "Barbara was well. \"There was nothing but a darkness of the most dreadful pressure,\" she said. \"Nothing could stop me and just as I fell\"... \"I fell into safety.\"\n\nThen she saw the stranger at the gate, and knew him, and could not remember his name.\n\n\"Believe certainly that this universe also carries its salvation in its heart.\"\n\nHe came a step nearer to Kenneth. \"But for you I have no message,\" he said, \"except the message of the Graal 'Surely I come quickly. To-night thou shalt be with Me in Paradise.'\"\n\nKenneth stood silent for a minute or two. Then he laid his hand on the Duke's arm. \"Shall we go straight on to London?\" he asked.",
+      "verbatim": [
+        "There was nothing but a darkness of the most dreadful pressure",
+        "Nothing could stop me and just as I fell",
+        "I fell into safety.",
+        "Believe certainly that this universe also carries its salvation in its heart.",
+        "\"But for you I have no message,\" he said, \"except the message of the Graal 'Surely I come quickly. To-night thou shalt be with Me in Paradise.'\"",
+        "Kenneth stood silent for a minute or two",
+        "\"Shall we go straight on to London?\" he asked."
+      ],
+      "narration": "Barbara was well. \"There was nothing but a darkness of the most dreadful pressure,\" she said. \"Nothing could stop me and just as I fell\"... \"I fell into safety.\" Then she saw the stranger at the gate, and knew him, and could not remember his name. \"Believe certainly that this universe also carries its salvation in its heart.\" He came a step nearer to Kenneth. \"But for you I have no message,\" he said, \"except the message of the Graal 'Surely I come quickly. To-night thou shalt be with Me in Paradise.'\" Kenneth stood silent for a minute or two. Then he laid his hand on the Duke's arm. \"Shall we go straight on to London?\" he asked.",
+      "scene": {
+        "setting": "A quiet lane at evening beside a wooden field gate, trees on one side and open sky on the other.",
+        "mood": "Tenderness and a sentence of death, given kindly.",
+        "light": "Long low gold turning to rose; the sky behind the gate stays bright.",
+        "sounds": [
+          "evening birds",
+          "a gate creaking",
+          "leaves",
+          "a far church bell"
+        ],
+        "key_objects": [
+          "five-barred gate",
+          "figure in grey",
+          "lane forking toward London",
+          "first star"
+        ]
+      }
+    },
+    {
+      "id": "a-deeper-night",
+      "chapter": 13,
+      "heading": "The Garden at Dusk",
+      "text": "The evening had grown darker before the Archdeacon, wandering alone in his garden, saw at the gate the figure of the priest-king. It seemed almost as if the form had shaped itself from the sky and the fields.\n\n\"I am a messenger only,\" the voice, if voice it were, uttered, \"but I am the precursor of the things that are to be. I am John and I am Galahad and I am Mary; I am the Bearer of the Holy One, the Graal, and the keeper of the Graal.\"\n\n\"You shall watch yet through a deeper night. Only be strong and of a good courage.\"\n\nThe form was gone. The Archdeacon looked out over the countryside, and his lips moved in their accustomed psalm.",
+      "verbatim": [
+        "The evening had grown darker before the Archdeacon, wandering alone in his garden, saw at the gate the figure of the priest-king.",
+        "\"I am a messenger only,\" the voice, if voice it were, uttered, \"but I am the precursor of the things that are to be. I am John and I am Galahad and I am Mary; I am the Bearer of the Holy One, the Graal, and the keeper of the Graal.",
+        "You shall watch yet through a deeper night",
+        "Only be strong and of a good courage.\"",
+        "The form was gone. The Archdeacon looked out over the countryside, and his lips moved in their accustomed psalm."
+      ],
+      "narration": "The evening had grown darker before the Archdeacon, wandering alone in his garden, saw at the gate the figure of the priest-king. It seemed almost as if the form had shaped itself from the sky and the fields. \"I am a messenger only,\" the voice, if voice it were, uttered, \"but I am the precursor of the things that are to be. I am John and I am Galahad and I am Mary; I am the Bearer of the Holy One, the Graal, and the keeper of the Graal.\" \"You shall watch yet through a deeper night. Only be strong and of a good courage.\" The form was gone. The Archdeacon looked out over the countryside, and his lips moved in their accustomed psalm.",
+      "scene": {
+        "setting": "The Rectory garden at nightfall, with the churchyard beyond. The figure at the gate is made of the same sky and fields that lie behind it.",
+        "mood": "Quiet promise before the worst.",
+        "light": "Deep blue dusk; the figure is slightly clearer than the darkness around it, then only landscape.",
+        "sounds": [
+          "crickets",
+          "a murmured psalm",
+          "wind in grass"
+        ],
+        "key_objects": [
+          "garden gate",
+          "flowers closing",
+          "garden-seat",
+          "church silhouette",
+          "translucent robed figure"
+        ]
+      }
+    },
+    {
+      "id": "the-bible",
+      "chapter": 14,
+      "heading": "The Dead Man's Bible",
+      "text": "In a lodging-house near Victoria the inspector found a borrowed Bible. The murdered man had written all over it.\n\nAgainst \"God shall be all in all\" was written in a small, sedate hand: \"Lies,\" and at the end of an argument, heavily printed: \"I am damned.\"\n\n\"I am James Montgomery Pattison. I am forty-six years old, and I know that the devil will kill me soon. I have served him and the devil together for twenty-four years, since he caught me robbing him. He is going to kill me; it is in his eyes and face.\"\n\n\"I have gone back to him altogether, and he will kill me. This is what comes of God.\"\n\nOn the last page, in a neat panel, was one name: Mr. Gregory Persimmons.",
+      "verbatim": [
+        "\"Lies,\"",
+        "\"I am damned.\"",
+        "I am James Montgomery Pattison. I am forty-six years old, and I know that the devil will kill me soon.",
+        "I have served him and the devil together for twenty-four years, since he caught me robbing him.",
+        "He is going to kill me; it is in his eyes and face.\"",
+        "\"I have gone back to him altogether, and he will kill me. This is what comes of God.\"",
+        "Mr. Gregory Persimmons"
+      ],
+      "narration": "In a lodging-house near Victoria the inspector found a borrowed Bible. The murdered man had written all over it. Against \"God shall be all in all\" was written in a small, sedate hand: \"Lies,\" and at the end of an argument, heavily printed: \"I am damned.\" \"I am James Montgomery Pattison. I am forty-six years old, and I know that the devil will kill me soon. I have served him and the devil together for twenty-four years, since he caught me robbing him. He is going to kill me; it is in his eyes and face.\" \"I have gone back to him altogether, and he will kill me. This is what comes of God.\" On the last page, in a neat panel, was one name: Mr. Gregory Persimmons.",
+      "scene": {
+        "setting": "A corridor made of enormous Bible pages, their margins crowded with handwriting that spreads as the walker passes.",
+        "mood": "A trapped soul arguing with itself.",
+        "light": "Weak yellow gaslight; the scrawled lines are darker than the print.",
+        "sounds": [
+          "a pen scratching",
+          "pages turning",
+          "a man muttering prayers",
+          "the pen stopping"
+        ],
+        "key_objects": [
+          "giant annotated pages",
+          "heavily crossed-out verses",
+          "a decorated panel with a single name",
+          "a bare lodging-room bed"
+        ]
+      }
+    },
+    {
+      "id": "the-last-plan",
+      "chapter": 15,
+      "heading": "The Marriage They Planned",
+      "text": "In the back room the Graal stood under a single bulb. Gregory thought of the man he had strangled.\n\n\"It was willing to die when I slew it, and in the shadows it waits still upon my command. We will draw this back, and we will marry it to this priest, body and soul, so that he shall live with it by day and by night, and come indeed in the end to know not which is he.\"\n\n\"You must have that body here into which you will bring that soul,\" said the Greek.\n\nThey were silent, standing or sitting around the Cup, where it seemed to await their decision in a helpless bondage. Then a sudden knock sounded on the door of the shop.",
+      "verbatim": [
+        "It was willing to die when I slew it, and in the shadows it waits still upon my command. We will draw this back, and we will marry it to this priest, body and soul, so that he shall live with it by day and by night, and come indeed in the end to know not which is he.",
+        "You must have that body here into which you will bring that soul",
+        "They were silent, standing or sitting around the Cup, where it seemed to await their decision in a helpless bondage."
+      ],
+      "narration": "In the back room the Graal stood under a single bulb. Gregory thought of the man he had strangled. \"It was willing to die when I slew it, and in the shadows it waits still upon my command. We will draw this back, and we will marry it to this priest, body and soul, so that he shall live with it by day and by night, and come indeed in the end to know not which is he.\" \"You must have that body here into which you will bring that soul,\" said the Greek. They were silent, standing or sitting around the Cup, where it seemed to await their decision in a helpless bondage. Then a sudden knock sounded on the door of the shop.",
+      "scene": {
+        "setting": "A bare, dirty back room behind the shop: one table, a few chairs, a high closed cabinet, and a worn carpet hiding something.",
+        "mood": "Conspirators at ease with something unspeakable.",
+        "light": "One naked bulb directly above the Graal; faces lit from below by its reflection.",
+        "sounds": [
+          "electric hum",
+          "quiet, reasonable voices",
+          "one loud knock"
+        ],
+        "key_objects": [
+          "the Graal on a table",
+          "unshaded bulb",
+          "closed cabinet",
+          "dilapidated carpet with a chalk line showing at its edge"
+        ]
+      }
+    },
+    {
+      "id": "the-way-of-death",
+      "chapter": 15,
+      "heading": "The Way of Death",
+      "text": "Kenneth and the Duke had come for the Cup. The Greek flung back the carpet. Two chalk lines ran from the door to a diagram on the floor. \"Open the door, stand aside, and be still.\"\n\n\"Take care,\" the Duke's voice cried. \"There is hell near us now.\"\n\n\"I think it very likely,\" Kenneth said, \"but you can't expect me to think much of hell if Gregory is one of its kings.\"\n\nHe took two or three swift steps into the room, staggered and put his hand to his heart. Gathering all his life's energy together, he forced himself two steps nearer his aim, moaned as even that energy failed, dropped to his knees, and at last, choking and twisting, fell dead on the diagram before the Greek.",
+      "verbatim": [
+        "Open the door, stand aside, and be still.\"",
+        "\"Take care,\" the Duke's voice cried. \"There is hell near us now.\"",
+        "\"I think it very likely,\" Kenneth said, \"but you can't expect me to think much of hell if Gregory is one of its kings.\"",
+        "staggered and put his hand to his heart",
+        "forced himself two steps nearer his aim, moaned as even that energy failed, dropped to his knees, and at last, choking and twisting, fell dead on the diagram before the Greek"
+      ],
+      "narration": "Kenneth and the Duke had come for the Cup. The Greek flung back the carpet. Two chalk lines ran from the door to a diagram on the floor. \"Open the door, stand aside, and be still.\" \"Take care,\" the Duke's voice cried. \"There is hell near us now.\" \"I think it very likely,\" Kenneth said, \"but you can't expect me to think much of hell if Gregory is one of its kings.\" He took two or three swift steps into the room, staggered and put his hand to his heart. Gathering all his life's energy together, he forced himself two steps nearer his aim, moaned as even that energy failed, dropped to his knees, and at last, choking and twisting, fell dead on the diagram before the Greek.",
+      "scene": {
+        "setting": "The walkway itself runs between the two chalk lines, from the dark shop to the lit back room where the Graal waits.",
+        "mood": "A joke, a brave step, and the end of a friend.",
+        "light": "The chalk lines glow colder with each step; the Graal is the only warm thing ahead.",
+        "sounds": [
+          "a cheerful voice",
+          "a heartbeat growing louder and slower",
+          "the heartbeat stopping"
+        ],
+        "key_objects": [
+          "two parallel chalk lines",
+          "complicated diagram",
+          "seated Greek with a white, distant face",
+          "the Graal beyond",
+          "fallen hat"
+        ]
+      }
+    },
+    {
+      "id": "dust",
+      "chapter": 15,
+      "heading": "Dust",
+      "text": "Gradually there appeared, rising from it, a kind of dark cloud. Slowly, as they watched, the pillar of cloud began to sink. There remained, in the place where the body had been, nothing but a spreading heap of dust.\n\nThe Duke raised himself on one hand as he lay, and cried out in the great Latin he loved: \"Profiscere, anima Christiana,\" he stammered, \"de hoc mundo, in nomine Patris...\"\n\nThey did not kill him. They used him. Ignorant and helpless, his hand wrote as the Greek's controlling mind bade, though the handwriting was his own.\n\n\"Come, if you can by any means,\" the letter ran, \"for That and we are here.\"\n\n\"And to-morrow there shall be an end,\" said the Greek.",
+      "verbatim": [
+        "Gradually there appeared, rising from it, a kind of dark cloud",
+        "There remained, in the place where the body had been, nothing but a spreading heap of dust.",
+        "\"Profiscere, anima Christiana,\" he stammered, \"de hoc mundo, in nomine Patris...\"",
+        "his hand wrote as the Greek's controlling mind bade, though the handwriting was his own.",
+        "\"Come, if you can by any means,\" the letter ran, \"for That and we are here.",
+        "And to-morrow there shall be an end"
+      ],
+      "narration": "Gradually there appeared, rising from it, a kind of dark cloud. Slowly, as they watched, the pillar of cloud began to sink. There remained, in the place where the body had been, nothing but a spreading heap of dust. The Duke raised himself on one hand as he lay, and cried out in the great Latin he loved: \"Profiscere, anima Christiana,\" he stammered, \"de hoc mundo, in nomine Patris...\" They did not kill him. They used him. Ignorant and helpless, his hand wrote as the Greek's controlling mind bade, though the handwriting was his own. \"Come, if you can by any means,\" the letter ran, \"for That and we are here.\" \"And to-morrow there shall be an end,\" said the Greek.",
+      "scene": {
+        "setting": "The same room, now almost empty. A column of black cloud stands where the diagram was and slowly folds down into itself.",
+        "mood": "Shock, grief, and one stammered blessing.",
+        "light": "Black cloud swallowing the bulb, then ordinary dirty light on grey dust.",
+        "sounds": [
+          "a wind indoors",
+          "broken Latin",
+          "a bottle smashing",
+          "pencil on paper"
+        ],
+        "key_objects": [
+          "pillar of dark cloud",
+          "heap of fine dust",
+          "torn notebook page",
+          "pencil",
+          "broken bottle"
+        ]
+      }
+    },
+    {
+      "id": "the-missing-house",
+      "chapter": 16,
+      "heading": "The House That Was Not There",
+      "text": "The police went to the shop in Lord Mayor's Street. A fog had come down, and between the confectioner's and the next gate there was only wall.\n\n\"The fog's very thick, but we couldn't have missed a whole shop.\"\n\n\"The house has simply disappeared.\"\n\n\"Damn it, the shop must be there,\" he said. But the shop was not there.\n\nThe ground shifted and quivered. Then from nowhere a great blast of cool wind struck his face, and the fog dissolved, and the windows of a chemist's shop came abruptly into being. A strange man was standing in front of him.\n\n\"I am Gregory Persimmons,\" he said, \"and I wish to give myself up to the police for murder.\"",
+      "verbatim": [
+        "\"The fog's very thick, but we couldn't have missed a whole shop.\"",
+        "The house has simply disappeared.\"",
+        "\"Damn it, the shop must be there,\" he said. But the shop was not there.",
+        "from nowhere a great blast of cool wind struck his face",
+        "\"I am Gregory Persimmons,\" he said, \"and I wish to give myself up to the police for murder.\""
+      ],
+      "narration": "The police went to the shop in Lord Mayor's Street. A fog had come down, and between the confectioner's and the next gate there was only wall. \"The fog's very thick, but we couldn't have missed a whole shop.\" \"The house has simply disappeared.\" \"Damn it, the shop must be there,\" he said. But the shop was not there. The ground shifted and quivered. Then from nowhere a great blast of cool wind struck his face, and the fog dissolved, and the windows of a chemist's shop came abruptly into being. A strange man was standing in front of him. \"I am Gregory Persimmons,\" he said, \"and I wish to give myself up to the police for murder.\"",
+      "scene": {
+        "setting": "A foggy street front the walker must follow by touch: grocer, confectioner, blank wall, iron gate. The chemist's shop appears only at the end.",
+        "mood": "Comedy sliding into dread, then a sudden clearing.",
+        "light": "Dense yellow-grey fog with weak torch beams; it tears open to clean night air.",
+        "sounds": [
+          "muffled footsteps",
+          "baffled voices",
+          "ground tremor",
+          "a great rush of wind"
+        ],
+        "key_objects": [
+          "shop windows with cakes and buns",
+          "rough brick wall",
+          "iron gate",
+          "police torches",
+          "the chemist's window appearing",
+          "a lone man with open hands"
+        ]
+      }
+    },
+    {
+      "id": "the-summons",
+      "chapter": 17,
+      "heading": "He Has Come",
+      "text": "Hours earlier, Gregory had carried the Duke's note to the Rectory himself. The Archdeacon read it three times.\n\n\"We have them in our power and we can slay them in a moment.\"\n\n\"That will save them a good deal of trouble, won't it?\" the Archdeacon said.\n\nAll that day he had been conscious that the power to which he had taught himself to live in obedience was gradually withdrawing and abandoning him. He said to himself, \"This also is Thou,\" but he felt extraordinarily lonely in the darkness of the small room.\n\n\"Do you know why you have come here?\" asked the Greek.\n\n\"I have come because God willed it,\" the Archdeacon said.",
+      "verbatim": [
+        "We have them in our power and we can slay them in a moment.\"",
+        "\"That will save them a good deal of trouble, won't it?\" the Archdeacon said.",
+        "was gradually withdrawing and abandoning him",
+        "\"This also is Thou,\"",
+        "he felt extraordinarily lonely in the darkness of the small room",
+        "\"Do you know why you have come here?\"",
+        "\"I have come because God willed it,\" the Archdeacon said."
+      ],
+      "narration": "Hours earlier, Gregory had carried the Duke's note to the Rectory himself. The Archdeacon read it three times. \"We have them in our power and we can slay them in a moment.\" \"That will save them a good deal of trouble, won't it?\" the Archdeacon said. All that day he had been conscious that the power to which he had taught himself to live in obedience was gradually withdrawing and abandoning him. He said to himself, \"This also is Thou,\" but he felt extraordinarily lonely in the darkness of the small room. \"Do you know why you have come here?\" asked the Greek. \"I have come because God willed it,\" the Archdeacon said.",
+      "scene": {
+        "setting": "A sunlit Rectory hall that narrows, step by step, into the back room of the shop. Living darkness is gathering at the window.",
+        "mood": "Courage with every comfort taken away.",
+        "light": "Clear morning behind; ahead, darkness shot with slow colours presses in on the glass.",
+        "sounds": [
+          "a hummed psalm growing fainter",
+          "a door closing",
+          "the hum gone"
+        ],
+        "key_objects": [
+          "folded note",
+          "small book left open",
+          "window filling with moving darkness",
+          "three figures in a doorway"
+        ]
+      }
+    },
+    {
+      "id": "desolation",
+      "chapter": 17,
+      "heading": "The Three Shafts",
+      "text": "\"Take him and bind him and lay him down.\" They set the Graal upon his breast.\n\nThe darkness closed entirely over, and as the Archdeacon lay he knew for a while nothing but the waste of an obscure night. Three powers passed over him. The first was like anger as men know it, red and variable and mortal. The second was the hunger with which creation preys upon itself. The third was no longer mission or desire, search or propaganda or hunger; this was rejection absolute.\n\nHe felt himself sinking. Here, if anywhere, the foundation of the universe must hold them firm. But he cried desperately to God and God did not hear him.",
+      "verbatim": [
+        "\"Take him and bind him and lay him down.\"",
+        "The darkness closed entirely over, and as the Archdeacon lay he knew for a while nothing but the waste of an obscure night.",
+        "the hunger with which creation preys upon itself",
+        "was no longer mission or desire, search or propaganda or hunger; this was rejection absolute",
+        "if anywhere, the foundation of the universe must hold them firm",
+        "he cried desperately to God and God did not hear him."
+      ],
+      "narration": "\"Take him and bind him and lay him down.\" They set the Graal upon his breast. The darkness closed entirely over, and as the Archdeacon lay he knew for a while nothing but the waste of an obscure night. Three powers passed over him. The first was like anger as men know it, red and variable and mortal. The second was the hunger with which creation preys upon itself. The third was no longer mission or desire, search or propaganda or hunger; this was rejection absolute. He felt himself sinking. Here, if anywhere, the foundation of the universe must hold them firm. But he cried desperately to God and God did not hear him.",
+      "scene": {
+        "setting": "No room at all. The walkway crosses a starless void, and three beams pass slowly overhead from three distant points.",
+        "mood": "Total abandonment.",
+        "light": "One beam of unsteady red, one of thin starved white, and one that is not light but an absence crossing the dark.",
+        "sounds": [
+          "ropes tightening",
+          "a red pulsing roar",
+          "a dry whisper",
+          "then a silence deeper than before"
+        ],
+        "key_objects": [
+          "three distant points of force",
+          "the Graal floating faintly above a dark shape",
+          "fragments of path falling away"
+        ]
+      }
+    },
+    {
+      "id": "the-marriage",
+      "chapter": 17,
+      "heading": "The Marriage of the Living and the Dead",
+      "text": "Marriage awaited him, and the darkness above him took shape and he knew that another existence was present, an existence that hated and strove against this tryst as much as he.\n\nNearer and nearer, through ages of time, they were brought; desire and death and utter rejection gathered their victims from the various worlds and drew them into union. Out of the Graal the murdered man rose; he saw a weak, anxious, and harassed face look on him despairingly.\n\nLittle by little that shadow sank and spread itself over the motionless form on the floor, little by little it flowed round it and into it.\n\nSomething further yet was needed for the final and perfect marriage of these two victims; and in an instant something further came.",
+      "verbatim": [
+        "Marriage awaited him, and the darkness above him took shape and he knew that another existence was present, an existence that hated and strove against this tryst as much as he",
+        "Nearer and nearer, through ages of time, they were brought; desire and death and utter rejection gathered their victims from the various worlds and drew them into union.",
+        "he saw a weak, anxious, and harassed face look on him despairingly",
+        "Little by little that shadow sank and spread itself over the motionless form on the floor, little by little it flowed round it and into it.",
+        "Something further yet was needed for the final and perfect marriage of these two victims; and in an instant something further came."
+      ],
+      "narration": "Marriage awaited him, and the darkness above him took shape and he knew that another existence was present, an existence that hated and strove against this tryst as much as he. Nearer and nearer, through ages of time, they were brought; desire and death and utter rejection gathered their victims from the various worlds and drew them into union. Out of the Graal the murdered man rose; he saw a weak, anxious, and harassed face look on him despairingly. Little by little that shadow sank and spread itself over the motionless form on the floor, little by little it flowed round it and into it. Something further yet was needed for the final and perfect marriage of these two victims; and in an instant something further came.",
+      "scene": {
+        "setting": "A narrow place between two worlds. A mist-face rises from the cup ahead while the path carries the walker toward it.",
+        "mood": "The most intimate horror in the book, felt with pity for both victims.",
+        "light": "Faint green light of decay from the Graal, fading almost to nothing on the last line.",
+        "sounds": [
+          "two heartbeats out of step, slowly drawing together",
+          "a sobbing breath",
+          "one great slow beat from inside the cup"
+        ],
+        "key_objects": [
+          "the Graal in green light",
+          "sorrowful translucent face",
+          "coils of mist",
+          "bound motionless form"
+        ]
+      }
+    },
+    {
+      "id": "trumpets",
+      "chapter": 17,
+      "heading": "The Graal Awakes",
+      "text": "Then suddenly from it there broke a terrific and golden light; blast upon blast of trumpets shook the air; the Graal blazed with fiery tumult before them.\n\n\"Let them give thanks whom the Lord hath redeemed,\" a great voice sang, and from all about it, striking into light and sound at once, the answer came: \"for His mercy endureth for ever.\"\n\n\"And delivered out of the snare of the enemy,\" it sang again; and again an infinite chorus crashed: \"for His mercy endureth for ever.\"\n\nHe moved his arms and the cords that held them snapped. He saw the dead man's face near him, but it was free and happy and adoring; he saw Kenneth somewhere and lost him again, and again all round him the litany wheeled like fire.",
+      "verbatim": [
+        "suddenly from it there broke a terrific and golden light; blast upon blast of trumpets shook the air; the Graal blazed with fiery tumult before them",
+        "\"Let them give thanks whom the Lord hath redeemed,\" a great voice sang, and from all about it, striking into light and sound at once, the answer came: \"for His mercy endureth for ever.\"",
+        "\"And delivered out of the snare of the enemy,\" it sang again; and again an infinite chorus crashed: \"for His mercy endureth for ever.\"",
+        "He moved his arms and the cords that held them snapped",
+        "but it was free and happy and adoring; he saw Kenneth somewhere and lost him again, and again all round him the litany wheeled like fire"
+      ],
+      "narration": "Then suddenly from it there broke a terrific and golden light; blast upon blast of trumpets shook the air; the Graal blazed with fiery tumult before them. \"Let them give thanks whom the Lord hath redeemed,\" a great voice sang, and from all about it, striking into light and sound at once, the answer came: \"for His mercy endureth for ever.\" \"And delivered out of the snare of the enemy,\" it sang again; and again an infinite chorus crashed: \"for His mercy endureth for ever.\" He moved his arms and the cords that held them snapped. He saw the dead man's face near him, but it was free and happy and adoring; he saw Kenneth somewhere and lost him again, and again all round him the litany wheeled like fire.",
+      "scene": {
+        "setting": "The void bursts open into a vast sphere of gold. The path becomes light under the walker's feet.",
+        "mood": "Rescue on the scale of the universe.",
+        "light": "Blinding gold from the Graal, in waves timed to the trumpet blasts. Ramp up over a second or two for comfort in a headset.",
+        "sounds": [
+          "trumpets",
+          "immense choir answering from every side",
+          "cords snapping",
+          "wheeling fire"
+        ],
+        "key_objects": [
+          "blazing Graal",
+          "wheels of fire",
+          "falling cords",
+          "two joyful faces glimpsed and gone"
+        ]
+      }
+    },
+    {
+      "id": "i-am-john",
+      "chapter": 17,
+      "heading": "I Am John",
+      "text": "Before him stood the priest-king, the Graal lifted in his hands. Gregory lay prostrate on his face.\n\n\"I am rejection to him that hath sought rejection; I am destruction to him that hath wrought destruction; I am sacrifice to him that hath offered sacrifice. Friend to my friends and lover to my lovers, I will quit all things, for I am myself and I am He that sent me.\"\n\n\"Gregory Persimmons,\" the voice went on, \"they wait for you close at hand. Can a man sacrifice his brother or make agreement with any god for him? Die, then, as this other has died, and there shall be agreement with you also in the end, for you have sought me and no other.\"\n\nGregory turned dully to the door and moved towards it.",
+      "verbatim": [
+        "I am rejection to him that hath sought rejection; I am destruction to him that hath wrought destruction; I am sacrifice to him that hath offered sacrifice. Friend to my friends and lover to my lovers, I will quit all things, for I am myself and I am He that sent me.",
+        "\"Gregory Persimmons,\" the voice went on, \"they wait for you close at hand. Can a man sacrifice his brother or make agreement with any god for him? Die, then, as this other has died, and there shall be agreement with you also in the end, for you have sought me and no other.\"",
+        "Gregory turned dully to the door and moved towards it."
+      ],
+      "narration": "Before him stood the priest-king, the Graal lifted in his hands. Gregory lay prostrate on his face. \"I am rejection to him that hath sought rejection; I am destruction to him that hath wrought destruction; I am sacrifice to him that hath offered sacrifice. Friend to my friends and lover to my lovers, I will quit all things, for I am myself and I am He that sent me.\" \"Gregory Persimmons,\" the voice went on, \"they wait for you close at hand. Can a man sacrifice his brother or make agreement with any god for him? Die, then, as this other has died, and there shall be agreement with you also in the end, for you have sought me and no other.\" Gregory turned dully to the door and moved towards it.",
+      "scene": {
+        "setting": "The dirty back room again, plain and small, with the priest-king standing in the middle of it.",
+        "mood": "Judgement without hatred.",
+        "light": "Natural dusk. The high face glimmers; the cup is once more dull and tarnished.",
+        "sounds": [
+          "one clear voice",
+          "settling dust",
+          "a door opening on a quiet street"
+        ],
+        "key_objects": [
+          "priest-king holding the tarnished Graal",
+          "prostrate figures",
+          "broken cords",
+          "open door"
+        ]
+      }
+    },
+    {
+      "id": "annihilation",
+      "chapter": 18,
+      "heading": "What Will You Ask of Me?",
+      "text": "Adrian was carried home asleep. In the early morning the stranger talked with Lionel outside the cottage.\n\n\"I fear all things,\" Lionel answered.\n\n\"Are you sure you do not love your fears?\"\n\n\"But I bring the desire of all men, and what will you ask of me?\"\n\n\"Annihilation,\" Lionel answered.\n\n\"God only gives, and He has only Himself to give. Wait but a few years, and He shall give you the death you desire. But do not grudge too much if you find that death and heaven are one.\"\n\n\"The door that opens on annihilation opens only on the annihilation which is God.\"",
+      "verbatim": [
+        "\"I fear all things,\" Lionel answered",
+        "\"Are you sure you do not love your fears?\"",
+        "But I bring the desire of all men, and what will you ask of me?\"",
+        "\"Annihilation,\" Lionel answered.",
+        "God only gives, and He has only Himself to give",
+        "Wait but a few years, and He shall give you the death you desire. But do not grudge too much if you find that death and heaven are one.\"",
+        "door that opens on annihilation opens only on the annihilation which is God."
+      ],
+      "narration": "Adrian was carried home asleep. In the early morning the stranger talked with Lionel outside the cottage. \"I fear all things,\" Lionel answered. \"Are you sure you do not love your fears?\" \"But I bring the desire of all men, and what will you ask of me?\" \"Annihilation,\" Lionel answered. \"God only gives, and He has only Himself to give. Wait but a few years, and He shall give you the death you desire. But do not grudge too much if you find that death and heaven are one.\" \"The door that opens on annihilation opens only on the annihilation which is God.\"",
+      "scene": {
+        "setting": "A dewy glade beside a cottage at sunrise. A plain wooden door stands by itself among the trees.",
+        "mood": "Fear met with gentleness.",
+        "light": "First sun through leaves; bright light around the edges of the standing door.",
+        "sounds": [
+          "dawn chorus",
+          "a child laughing over a game",
+          "dew dripping"
+        ],
+        "key_objects": [
+          "free-standing door edged with light",
+          "cottage",
+          "cricket bat and ball on the grass",
+          "figure in grey"
+        ]
+      }
+    },
+    {
+      "id": "camp-of-the-children",
+      "chapter": 18,
+      "heading": "Castra Parvulorum",
+      "text": "They came to the church at Fardles, the camp of the children, where, tradition said, Caesar had restored the children to their mothers. The priest-king stood at the altar, and small Adrian ran up the aisle to serve him.\n\nThen suddenly above them they heard the noise of a bell, only higher and more remote and more clear than any bell they had heard before.\n\nThere was a movement throughout the church, as if a hundred watchers had stirred and drawn breath at the beginning of the Mysteries. The Duke saw other forms: a turbaned head, a helmed and armoured shape, outlandish robes, and the glint of many crowns.\n\nAnd the priest-king's voice closed on the Gospel: \"Behold, I make all things new.\"",
+      "verbatim": [
+        "where, tradition said, Caesar had restored the children to their mothers",
+        "suddenly above them they heard the noise of a bell, only higher and more remote and more clear than any bell they had heard before",
+        "as if a hundred watchers had stirred and drawn breath at the beginning of the Mysteries",
+        "a turbaned head, a helmed and armoured shape, outlandish robes, and the glint of many crowns",
+        "\"Behold, I make all things new.\""
+      ],
+      "narration": "They came to the church at Fardles, the camp of the children, where, tradition said, Caesar had restored the children to their mothers. The priest-king stood at the altar, and small Adrian ran up the aisle to serve him. Then suddenly above them they heard the noise of a bell, only higher and more remote and more clear than any bell they had heard before. There was a movement throughout the church, as if a hundred watchers had stirred and drawn breath at the beginning of the Mysteries. The Duke saw other forms: a turbaned head, a helmed and armoured shape, outlandish robes, and the glint of many crowns. And the priest-king's voice closed on the Gospel: \"Behold, I make all things new.\"",
+      "scene": {
+        "setting": "The Norman church from the chalice board, now whole and full of morning. Faint crowds stand always just at the edge of sight.",
+        "mood": "Solemn joy; everyone who ever sought the Graal is present.",
+        "light": "High clear sunlight down the nave; brief glints of crowns in the corners.",
+        "sounds": [
+          "a bell higher and clearer than any real bell",
+          "the rustle of a hundred watchers",
+          "a child's footsteps"
+        ],
+        "key_objects": [
+          "altar with the Graal",
+          "robed priest-king",
+          "small hassock",
+          "half-seen kings, knights and pilgrims"
+        ]
+      }
+    },
+    {
+      "id": "let-us-make-man",
+      "chapter": 18,
+      "heading": "Let Us Make Man",
+      "text": "All sound ceased; all things entered into an intense suspension of being; nothing was anywhere at all but He.\n\nHe stood; He moved His hands. As if in benediction He moved them, and at once the golden halo that had hung all this while over the Graal dissolved and dilated into spreading colour; and at once life leapt in all those who watched.\n\n\"Let us make man,\" He sang, \"in Our image, after Our likeness,\" and all the church of visible and invisible presences answered with a roar.\n\nAll things began again to be. They saw beyond Him the moving universe of stars, and then one flying planet, and then fields and rooms and a thousand remembered places, and all in light and darkness and peace.",
+      "verbatim": [
+        "All sound ceased; all things entered into an intense suspension of being; nothing was anywhere at all but He.",
+        "He stood; He moved His hands. As if in benediction He moved them, and at once the golden halo that had hung all this while over the Graal dissolved and dilated into spreading colour; and at once life leapt in all those who watched",
+        "\"Let us make man,\" He sang, \"in Our image, after Our likeness,\" and all the church of visible and invisible presences answered with a roar",
+        "All things began again to be.",
+        "the moving universe of stars, and then one flying planet, and then fields and rooms and a thousand remembered places, and all in light and darkness and peace."
+      ],
+      "narration": "All sound ceased; all things entered into an intense suspension of being; nothing was anywhere at all but He. He stood; He moved His hands. As if in benediction He moved them, and at once the golden halo that had hung all this while over the Graal dissolved and dilated into spreading colour; and at once life leapt in all those who watched. \"Let us make man,\" He sang, \"in Our image, after Our likeness,\" and all the church of visible and invisible presences answered with a roar. All things began again to be. They saw beyond Him the moving universe of stars, and then one flying planet, and then fields and rooms and a thousand remembered places, and all in light and darkness and peace.",
+      "scene": {
+        "setting": "The church opens behind the altar onto the whole universe: stars, then one planet, then fields, then small remembered rooms.",
+        "mood": "The making of the world, seen from inside.",
+        "light": "Complete stillness and near-dark, then spreading colour from the Graal that becomes starlight and daylight together.",
+        "sounds": [
+          "absolute silence",
+          "a single sung line",
+          "a roar of voices",
+          "music that carries the walker forward"
+        ],
+        "key_objects": [
+          "the Graal dissolving into colour",
+          "field of stars",
+          "one turning planet",
+          "drifting rooms and fields from earlier boards"
+        ]
+      }
+    },
+    {
+      "id": "the-end",
+      "chapter": 18,
+      "heading": "The Graal and Its Lord Were Gone",
+      "text": "Thrice the voice called, as if He called a name. The Archdeacon rose from his stall and turned to those who watched. He smiled at them, and made a motion of farewell with his hand; then he turned and went up to the sanctuary. He began to mount the steps of the altar, and as he set his foot on the first sank gently to the ground.\n\nOn the instant, as they gazed, the church, but for them and the prostrate form, was empty. The sunlight shone upon an altar as bare as the pavement before it; without violence, without parting, the Graal and its Lord were gone.\n\nThey knelt and prayed, until Adrian said in a minute to his mother: \"Shall we go home now?\"",
+      "verbatim": [
+        "He smiled at them, and made a motion of farewell with his hand; then he turned and went up to the sanctuary.",
+        "as he set his foot on the first sank gently to the ground.",
+        "On the instant, as they gazed, the church, but for them and the prostrate form, was empty. The sunlight shone upon an altar as bare as the pavement before it; without violence, without parting, the Graal and its Lord were gone.",
+        "Adrian said in a minute to his mother: \"Shall we go home now?\""
+      ],
+      "narration": "Thrice the voice called, as if He called a name. The Archdeacon rose from his stall and turned to those who watched. He smiled at them, and made a motion of farewell with his hand; then he turned and went up to the sanctuary. He began to mount the steps of the altar, and as he set his foot on the first sank gently to the ground. On the instant, as they gazed, the church, but for them and the prostrate form, was empty. The sunlight shone upon an altar as bare as the pavement before it; without violence, without parting, the Graal and its Lord were gone. They knelt and prayed, until Adrian said in a minute to his mother: \"Shall we go home now?\"",
+      "scene": {
+        "setting": "The same small church, bare and ordinary. The path runs past the altar to a door that stands open to a green churchyard and the way out.",
+        "mood": "Peace after everything; a small human voice to end on.",
+        "light": "Plain morning sunlight on an empty altar.",
+        "sounds": [
+          "a voice calling three times",
+          "quiet",
+          "a sparrow",
+          "a child's question"
+        ],
+        "key_objects": [
+          "bare altar",
+          "three shallow altar steps",
+          "empty stall",
+          "open church door",
+          "sunlit churchyard"
+        ]
+      }
+    }
+  ]
+}
