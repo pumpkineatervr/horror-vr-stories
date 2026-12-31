@@ -13,8 +13,8 @@ const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 export class Walk {
-  constructor({ story, world, canvas, start = 0, prefs, onChange, onExit }) {
-    Object.assign(this, { story, world, canvas, prefs, onChange, onExit }); this.pos = 0; this.v = 0; this.goal = null; this.stop = -1; this.keys = new Set(); this.yaw = this.pitch = 0; this.pages = new Map(); this.segs = []; this.stops = []; this.time = 0; this.narrator = new Narrator(); this.off = new AbortController();
+  constructor({ story, recordings, world, canvas, start = 0, prefs, onChange, onExit }) {
+    Object.assign(this, { story, world, canvas, prefs, onChange, onExit }); this.pos = 0; this.v = 0; this.goal = null; this.stop = -1; this.keys = new Set(); this.yaw = this.pitch = 0; this.pages = new Map(); this.segs = []; this.stops = []; this.time = 0; this.narrator = new Narrator(recordings, `stories/${story.slug}/audio/`); this.off = new AbortController();
     this.plan();
     const r = (this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' })); r.setPixelRatio(Math.min(devicePixelRatio, 1.75)); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.35; r.xr.enabled = true; r.xr.setReferenceSpaceType('local-floor'); r.xr.setFoveation?.(0.6);
     this.scene = new THREE.Scene(); this.scene.background = new THREE.Color('#000'); this.scene.fog = new THREE.FogExp2('#000', 0.05); this.rig = new THREE.Group(); this.camera = new THREE.PerspectiveCamera(60, 1, 0.05, 260); this.camera.position.y = EYE; this.rig.add(this.camera); this.scene.add(this.rig);
@@ -62,8 +62,8 @@ export class Walk {
   // Buttons at waist height for headsets: pointed at with a controller, a hand or a look and pinch.
   panel() { const c = document.createElement('canvas'); c.width = 1024; c.height = 256; this.pc = c; const t = (this.pt = new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; this.plaque = new THREE.Mesh(new THREE.PlaneGeometry(0.92, 0.23), new THREE.MeshBasicMaterial({ map: t, toneMapped: false, fog: false, transparent: true })); this.plaque.position.set(0, 0.92, -0.85); this.plaque.rotation.x = -0.75; this.plaque.visible = false; this.plaque.renderOrder = 20; this.rig.add(this.plaque); }
   drawPanel() {
-    const g = this.pc.getContext('2d'), n = this.prefs; this.buttons = [['Back', () => this.go(-1)], ['Next', () => this.go(1)], [n.voice ? 'Narrator on' : 'Narrator off', () => this.set('voice', !n.voice)], [n.fade ? 'Words fade' : 'Words stay', () => this.set('fade', !n.fade)], [n.jump ? 'Move: jump' : 'Move: walk', () => this.set('jump', !n.jump)], ['Leave', () => this.session?.end()]];
-    g.clearRect(0, 0, 1024, 256); this.buttons.forEach(([s], i) => { const x = (i % 3) * 341 + 6, y = i < 3 ? 6 : 132; g.fillStyle = this.hot === i ? '#8f1710' : 'rgba(22,17,15,.94)'; g.beginPath(); g.roundRect(x, y, 329, 118, 14); g.fill(); g.fillStyle = '#efe3c8'; g.font = '46px "Sorts Mill Goudy", Georgia, serif'; g.textAlign = 'center'; g.fillText(s, x + 164, y + 75); }); this.pt.needsUpdate = true;
+    const g = this.pc.getContext('2d'), n = this.prefs; this.buttons = [['Back', () => this.go(-1)], ['Next', () => this.go(1)], [this.mute ? 'No voice here' : n.voice ? 'Narrator on' : 'Narrator off', () => this.set('voice', !n.voice)], [n.fade ? 'Words fade' : 'Words stay', () => this.set('fade', !n.fade)], [n.jump ? 'Move: jump' : 'Move: walk', () => this.set('jump', !n.jump)], ['Leave', () => this.session?.end()]];
+    g.clearRect(0, 0, 1024, 256); this.buttons.forEach(([s], i) => { const x = (i % 3) * 341 + 6, y = i < 3 ? 6 : 132; g.fillStyle = this.hot === i || this.pressed === i ? '#8f1710' : 'rgba(22,17,15,.94)'; g.beginPath(); g.roundRect(x, y, 329, 118, 14); g.fill(); g.fillStyle = '#efe3c8'; g.font = '46px "Sorts Mill Goudy", Georgia, serif'; g.textAlign = 'center'; g.fillText(s, x + 164, y + 75); }); this.pt.needsUpdate = true;
   }
   // ---- walking ---------------------------------------------------------------
   go(d) {
@@ -76,8 +76,8 @@ export class Walk {
   blink(fn) { this.blackTo = 1; this.after = fn; }
   set(k, v) { this.prefs[k] = v; if (k === 'voice') { if (v) this.read(); else this.narrator.stop(); } if (k === 'sound') this.sound?.set(v); this.drawPanel(); this.onChange({ prefs: this.prefs }); }
   read() {
-    const i = this.stop, b = this.story.boards[i]; if (!b || !this.prefs.voice) return; if (!this.narrator.available(b)) { this.prefs.voice = false; this.onChange({ prefs: this.prefs, note: 'This browser has no English reading voice, so the narrator can’t speak here.' }); return; }
-    this.said = 0; this.narrator.speak(b, (f) => { this.said = f; }, (ok) => { this.onChange(ok ? { done: true } : { note: 'The reading voice stopped. Turn the narrator off and on to try again.' }); });
+    const i = this.stop, b = this.story.boards[i]; if (!b || !this.prefs.voice) return; if (!this.narrator.available(b)) { this.prefs.voice = false; this.mute = true; this.drawPanel(); this.onChange({ prefs: this.prefs, note: 'This browser has no English reading voice, so the narrator can’t speak here.' }); return; }
+    this.startSound(); this.narrator.fetch(this.story.boards[i + 1]); this.said = 0; this.narrator.speak(b, (f) => { this.said = f; }, (ok) => { this.onChange(ok ? { done: true } : { note: 'The reading voice stopped. Turn the narrator off and on to try again.' }); });
   }
   arrive(i) { this.narrator.stop(); this.said = null; this.stop = i; const b = this.story.boards[i]; this.onChange({ stop: i, board: b, ended: i < 0 && this.pos > this.stops.at(-1).at + 3 }); if (b) { const p = this.pages.get(i); if (p) { p.u.uLeave.value = 0; p.u.uTrail.value = -20; if (p.page) p.setPage(0); } this.read(); } }
   // ---- each frame --------------------------------------------------------------
@@ -125,8 +125,14 @@ export class Walk {
     const ref = this.renderer.xr.getReferenceSpace(); let hot = -1, n = 0; this.beams ||= []; for (const s of this.session.inputSources) { if (s.targetRayMode !== 'tracked-pointer') continue; const p = frame.getPose(s.targetRaySpace, ref); if (!p) continue; const m = new THREE.Matrix4().fromArray(p.transform.matrix); const h = this.hit(m); if (h >= 0) hot = h; let b = this.beams[n]; if (!b) { b = this.beams[n] = new THREE.Mesh(new THREE.CylinderGeometry(0.0015, 0.003, 1, 6).translate(0, 0.5, 0).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#efe3c8', transparent: true, opacity: 0.55, fog: false })); b.matrixAutoUpdate = false; this.rig.add(b); } b.matrix.copy(m); b.visible = true; n++; } for (let i = n; i < this.beams.length; i++) this.beams[i].visible = false; if (hot !== this.hot) { this.hot = hot; this.drawPanel(); }
   }
   async enterVR() {
-    const s = await navigator.xr.requestSession('immersive-vr', { requiredFeatures: ['local-floor'], optionalFeatures: ['hand-tracking'] }); this.session = s; this.xr = true; s.addEventListener('end', () => { this.xr = false; this.session = null; this.plaque.visible = false; this.rig.rotation.y = 0; this.beams?.forEach((b) => (b.visible = false)); this.replace(); this.onChange({ vr: false }); setTimeout(() => !this.off.signal.aborted && this.resize(), 50); });
-    s.addEventListener('select', (e) => { const p = e.frame.getPose(e.inputSource.targetRaySpace, this.renderer.xr.getReferenceSpace()); if (!p) return; const h = this.hit(new THREE.Matrix4().fromArray(p.transform.matrix)); if (h >= 0) this.buttons[h][1](); else this.go(1); }); s.addEventListener('squeeze', () => this.go(-1));
+    const s = await navigator.xr.requestSession('immersive-vr', { requiredFeatures: ['local-floor'] }); this.session = s; this.xr = true; s.addEventListener('end', () => { this.xr = false; this.session = null; this.plaque.visible = false; this.rig.rotation.y = 0; this.beams?.forEach((b) => (b.visible = false)); this.replace(); this.onChange({ vr: false }); setTimeout(() => !this.off.signal.aborted && this.resize(), 50); });
+    // Two kinds of pointing. A controller or a Quest hand has a ray all the time. On Apple Vision Pro there is
+    // no ray until a pinch: it starts along the gaze and then follows the hand, so what was looked at is
+    // read when the pinch starts and acted on when it ends. A press that misses the buttons walks on.
+    const aim = (e) => { const p = e.frame.getPose(e.inputSource.targetRaySpace, this.renderer.xr.getReferenceSpace()); return p ? this.hit(new THREE.Matrix4().fromArray(p.transform.matrix)) : null; };
+    const held = new Map(); s.addEventListener('selectstart', (e) => { const h = aim(e); held.set(e.inputSource, h); if (h !== null && h >= 0) { this.pressed = h; this.drawPanel(); } });
+    s.addEventListener('select', (e) => { const h = held.has(e.inputSource) ? held.get(e.inputSource) : aim(e); if (h === null) return; if (h >= 0) this.buttons[h][1](); else this.go(1); });
+    s.addEventListener('selectend', (e) => { held.delete(e.inputSource); this.pressed = -1; this.drawPanel(); }); s.addEventListener('squeeze', () => this.go(-1));
     await this.renderer.xr.setSession(s); this.look = undefined; this.camera.rotation.set(0, 0, 0); this.plaque.visible = true; this.drawPanel(); this.replace(); this.onChange({ vr: true });
   }
   replace() { for (const p of this.pages.values()) p.dispose(); this.pages.clear(); this.stream(true); }
@@ -139,8 +145,8 @@ export class Walk {
     addEventListener('keydown', (e) => { if (e.target.closest?.('dialog,select,input') || e.metaKey || e.ctrlKey) return; if (/^(KeyW|KeyS|ArrowUp|ArrowDown)$/.test(e.code)) { this.keys.add(e.code); e.preventDefault(); } if ((e.code === 'Space' && !e.target.closest?.('button')) || e.code === 'ArrowRight' || e.code === 'KeyD') { this.go(1); e.preventDefault(); } if (e.code === 'ArrowLeft' || e.code === 'KeyA') this.go(-1); }, o);
     addEventListener('keyup', (e) => this.keys.delete(e.code), o); addEventListener('blur', () => this.keys.clear(), o); c.addEventListener('wheel', (e) => { e.preventDefault(); this.wheel = clamp((this.wheel || 0) + (e.deltaMode ? e.deltaY * 30 : e.deltaY) * 0.5, -130, 130); }, { ...o, passive: false });
     c.addEventListener('pointerdown', (e) => { this.drag = { x: e.clientX, y: e.clientY }; c.setPointerCapture(e.pointerId); }, o); c.addEventListener('pointermove', (e) => { if (!this.drag) return; const k = 0.0032 * (this.portrait ? 1.5 : 1); this.yaw = clamp(this.yaw + (e.clientX - this.drag.x) * k, -2.9, 2.9); this.pitch = clamp(this.pitch + (e.clientY - this.drag.y) * k, -1, 1); this.drag = { x: e.clientX, y: e.clientY }; }, o); for (const n of ['pointerup', 'pointercancel']) c.addEventListener(n, () => (this.drag = null), o);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) { this.narrator.stop(); this.sound?.c.suspend(); } else this.sound?.resume(); }, o);
+    document.addEventListener('visibilitychange', () => { if (this.xr) return; if (document.hidden) { this.narrator.stop(); this.sound?.c.suspend(); } else this.sound?.resume(); }, o);
   }
-  startSound() { if (this.sound) return; try { this.sound = new Sound(); this.sound.set(this.prefs.sound); this.sound.resume(); if (this.seg) this.sound.to(this.seg.def.sound || {}); } catch { this.sound = null; } }
+  startSound() { if (this.sound) return; try { this.sound = new Sound(); this.sound.set(this.prefs.sound); this.sound.resume(); this.narrator.ctx = this.sound.c; if (this.seg) this.sound.to(this.seg.def.sound || {}); } catch { this.sound = null; } }
   dispose() { this.off.abort(); this.narrator.stop(); this.sound?.close(); this.session?.end(); this.renderer.setAnimationLoop(null); this.segs.forEach((s) => this.drop(s)); this.pages.forEach((p) => p.dispose()); this.renderer.dispose(); this.renderer.forceContextLoss(); }
 }

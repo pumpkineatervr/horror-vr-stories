@@ -23,6 +23,7 @@ Then open http://localhost:8000. A headset needs HTTPS, so test VR on the publis
 | `js/walk.js` | Walking, looking, headset controls |
 | `js/page.js` | The standing pages and the fading words |
 | `js/narrator.js`, `js/sound.js` | The reading voice and the ambience |
+| `tools/narrate.py` | Records the narrator with the Kokoro voice model (Apache 2.0) |
 | `vendor/` | three.js 0.187.0 (MIT) and two Goudy typefaces (SIL OFL) |
 
 ## Add a story
@@ -31,4 +32,8 @@ Then open http://localhost:8000. A headset needs HTTPS, so test VR on the publis
 2. Add an entry to `stories/index.json`.
 3. Set its `world` to an existing one, or write a new file in `js/worlds/` and list it in `WORLDS` in `js/app.js`. Boards that a world doesn't list are placed from the words of their scene.
 
-A board can also have `audio`, the path of a recording. The narrator plays it instead of the browser's own voice.
+The narrator plays recordings from `stories/<slug>/audio/`, made with `tools/narrate.py`. Run it again after changing a story's text. A board whose text no longer matches its recording is read by the device's own voice, where it has one.
+
+## Headsets
+
+Quest controllers and hands point with a ray. Apple Vision Pro gives a ray only while the visitor pinches, so there is no hover there. `enterVR` in `js/walk.js` handles both.
