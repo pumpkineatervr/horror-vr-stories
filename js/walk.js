@@ -7,7 +7,7 @@ import { PROPS, choose, table } from './props.js';
 import { Narrator } from './narrator.js';
 import { Sound } from './sound.js';
 
-const STEP = 12, LEAD = 5, EYE = 1.62, POOL = 6, BEGIN = 1.2;
+const STEP = 12, LEAD = 5, EYE = 1.62, POOL = 6, POOL_LIGHT = 3, BEGIN = 1.2;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), smooth = (a, b, v) => { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
 const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -21,6 +21,7 @@ export class Walk {
     this.hemi = new THREE.HemisphereLight('#fff', '#222', 1); this.scene.add(this.hemi); this.pool = Array.from({ length: POOL }, () => { const l = new THREE.PointLight('#fff', 0, 8, 1.7); l.userData = { src: null, k: 0 }; this.scene.add(l); return l; });
     this.sky = new THREE.Mesh(new THREE.SphereGeometry(200, 40, 24), new THREE.MeshBasicMaterial({ side: THREE.BackSide, fog: false, depthWrite: false, toneMapped: false })); this.sky.renderOrder = -10; this.sky.frustumCulled = false; this.sky.visible = false; this.scene.add(this.sky);
     this.beacon = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), color: world.beacon || '#ffe3a8', blending: THREE.AdditiveBlending, fog: false, transparent: true, opacity: 0.5, depthWrite: false, toneMapped: false })); this.scene.add(this.beacon);
+    this.lighten(/Quest 2/.test(navigator.userAgent) || /[?&]light\b/.test(location.search) || Walk.light);
     this.dust(); this.title(); this.overlay(); this.panel(); this.resize(); this.listen();
     this.jump(start, true); r.setAnimationLoop((t, frame) => this.tick(t, frame));
   }
@@ -80,14 +81,23 @@ export class Walk {
     this.startSound(); this.narrator.fetch(this.story.boards[i + 1]); this.said = 0; this.narrator.speak(b, (f) => { this.said = f; }, (ok) => { this.onChange(ok ? { done: true } : { note: 'The reading voice stopped. Turn the narrator off and on to try again.' }); });
   }
   arrive(i) { this.narrator.stop(); this.said = null; this.stop = i; const b = this.story.boards[i]; this.onChange({ stop: i, board: b, ended: i < 0 && this.pos > this.stops.at(-1).at + 3 }); if (b) { const p = this.pages.get(i); if (p) { p.u.uLeave.value = 0; p.u.uTrail.value = -20; if (p.page) p.setPage(0); } this.read(); } }
+  // ---- light mode: for headsets with a weaker graphics chip ----------------------
+  // Lamps are the main cost for every pixel drawn, so light mode keeps the nearest few and blurs the edge of
+  // the view more. A Quest 2 starts this way; any other headset that can't keep up is switched by pace().
+  lighten(on) { this.light = !!on; this.pool.forEach((l, i) => { l.visible = !on || i < POOL_LIGHT; if (!l.visible) { l.userData.src = null; l.userData.k = 0; } }); this.renderer.xr.setFoveation?.(on ? 1 : 0.6); }
+  pace(ms) {
+    const d = ms - (this.was ?? ms); this.was = ms; if (this.light || this.session.visibilityState !== 'visible' || d <= 0) return; const f = (this.frames ||= []); f.push(d); if (f.length < 240) return;
+    f.sort((a, b) => a - b); const typical = f[120]; this.frames = []; this.slow = typical > 1250 / (this.session.frameRate || 72) ? (this.slow || 0) + 1 : 0;
+    if (this.slow > 1 && !this.after) { Walk.light = true; this.blink(() => { this.lighten(true); this.lamps(1e3); }); }
+  }
   // ---- each frame --------------------------------------------------------------
   mood(dt) {
-    const s = this.segAt(this.pos + 0.6), d = s.def, k = dt > 99 ? 1e3 : 1.3; const C = (this.tmp ||= new THREE.Color()); const f = this.scene.fog; f.color.lerp(C.set(d.fog[0]), 1 - Math.exp(-k * dt)); f.density = damp(f.density, d.fog[1], k, dt); this.scene.background.copy(f.color); this.hemi.color.lerp(C.set(d.amb[0]), 1 - Math.exp(-k * dt)); this.hemi.groundColor.lerp(C.set(d.amb[1]), 1 - Math.exp(-k * dt)); this.hemi.intensity = damp(this.hemi.intensity, d.amb[2], k, dt);
+    const s = this.segAt(this.pos + 0.6), d = s.def, k = dt > 99 ? 1e3 : 1.3; const C = (this.tmp ||= new THREE.Color()); const f = this.scene.fog; f.color.lerp(C.set(d.fog[0]), 1 - Math.exp(-k * dt)); f.density = damp(f.density, d.fog[1], k, dt); this.scene.background.copy(f.color); this.hemi.color.lerp(C.set(d.amb[0]), 1 - Math.exp(-k * dt)); this.hemi.groundColor.lerp(C.set(d.amb[1]), 1 - Math.exp(-k * dt)); this.hemi.intensity = damp(this.hemi.intensity, d.amb[2] * (this.light ? 1.45 : 1), k, dt);
     if (this.seg !== s) { this.seg = s; const sk = d.sky || this.segs[s.k + 1]?.def.sky || this.segs[s.k - 1]?.def.sky; this.sky.visible = !!sk; if (sk) { this.sky.material.map = sk(); this.sky.material.needsUpdate = true; } this.sound?.to(d.sound || {}); }
   }
   lamps(dt) {
-    const all = []; for (const s of this.segs) if (s.kit) for (const l of s.kit.lights) { const dz = -l.p.z - this.pos; all.push([Math.abs(dz - 1.5) * (dz < -1 ? 2 : 1) + Math.abs(l.p.x) * 0.1 - l.power * 0.06, l]); } all.sort((a, b) => a[0] - b[0]); const want = new Set(all.slice(0, POOL).map((a) => a[1])); const have = new Set(this.pool.map((p) => p.userData.src)); const free = [...want].filter((l) => !have.has(l));
-    for (const p of this.pool) { const u = p.userData; if (u.src && want.has(u.src)) u.k = Math.min(1, u.k + dt * 2.2); else { u.k = Math.max(0, u.k - dt * 3); if (u.k <= 0 || dt > 99) { u.src = free.pop() || null; u.k = dt > 99 ? 1 : 0; if (u.src) { p.position.copy(u.src.p); p.color.copy(u.src.color); p.distance = u.src.dist * 1.5; } } } const l = u.src; p.intensity = l ? l.power * 1.9 * u.k * (l.flicker ? 1 + l.flicker * (Math.sin(this.time * 11 + l.p.x) * 0.5 + Math.sin(this.time * 23.7) * 0.5) : 1) : 0; }
+    const all = []; for (const s of this.segs) if (s.kit) for (const l of s.kit.lights) { const dz = -l.p.z - this.pos; all.push([Math.abs(dz - 1.5) * (dz < -1 ? 2 : 1) + Math.abs(l.p.x) * 0.1 - l.power * 0.06, l]); } all.sort((a, b) => a[0] - b[0]); const pool = this.pool.filter((l) => l.visible); const want = new Set(all.slice(0, pool.length).map((a) => a[1])); const have = new Set(pool.map((p) => p.userData.src)); const free = [...want].filter((l) => !have.has(l));
+    for (const p of pool) { const u = p.userData; if (u.src && want.has(u.src)) u.k = Math.min(1, u.k + dt * 2.2); else { u.k = Math.max(0, u.k - dt * 3); if (u.k <= 0 || dt > 99) { u.src = free.pop() || null; u.k = dt > 99 ? 1 : 0; if (u.src) { p.position.copy(u.src.p); p.color.copy(u.src.color); p.distance = u.src.dist * 1.5; } } } const l = u.src; p.intensity = l ? l.power * 1.9 * u.k * (l.flicker ? 1 + l.flicker * (Math.sin(this.time * 11 + l.p.x) * 0.5 + Math.sin(this.time * 23.7) * 0.5) : 1) : 0; }
   }
   tick(ms, frame) {
     const now = ms / 1000, dt = Math.min(0.06, this.last ? now - this.last : 0.016); this.last = now; this.time += dt; const T = this.time, xr = this.xr;
@@ -116,7 +126,7 @@ export class Walk {
     this.motes.position.z = -Math.floor(this.pos / 6) * 6; this.motes.position.y = Math.sin(T * 0.2) * 0.15; this.motes.position.x = Math.sin(T * 0.13) * 0.3; this.name.material.opacity = 1 - smooth(2, 4.2, this.pos); this.name.visible = this.pos < 4.4;
     for (const s of this.segs) if (s.kit) { s.kit.group.visible = s.k >= this.seg.k - 1 && s.k <= this.seg.k + 2; if (s.kit.group.visible) for (const [o, how] of s.kit.anims) { if (typeof how === 'function') how(o, T, dt); else if (how === 'flicker') { const b = (o.userData.b ||= o.scale.x); o.scale.setScalar(b * (0.92 + 0.08 * Math.sin(T * 13 + o.position.x * 9) + 0.05 * Math.sin(T * 27 + o.position.z))); } else if (how === 'drift') o.position.x += Math.sin(T * 0.1 + o.position.z) * dt * 0.12; else if (how === 'spin') o.rotation.z += dt * 0.25; else if (how === 'turn') o.rotation.y += dt * 0.08; } }
     this.black = this.after ? Math.min(1, this.black + dt * 5) : Math.max(this.blackTo ? 1 : 0, this.black - dt * 2.2); if (this.after && this.black >= 1) { const f = this.after; this.after = null; this.blackTo = 0; f(); } const V = this.veil.material.uniforms; V.uB.value = this.black; V.uV.value = damp(V.uV.value, xr && Math.abs(this.v) > 0.15 ? 0.92 : 0, 5, dt); this.veil.visible = V.uB.value > 0.004 || V.uV.value > 0.01;
-    if (xr && frame) this.pointers(frame); this.renderer.render(this.scene, this.camera);
+    if (xr && frame) { this.pace(ms); this.pointers(frame); } this.renderer.render(this.scene, this.camera);
   }
   // ---- headset -------------------------------------------------------------------
   sticks() { let p = 0; for (const s of this.session.inputSources) { const a = s.gamepad?.axes; if (!a || a.length < 4) continue; if (Math.abs(a[3]) > 0.25) p = -a[3]; if (Math.abs(a[2]) > 0.7) { if (!this.turned) { this.turned = true; this.rig.rotation.y -= Math.sign(a[2]) * Math.PI / 6; } this.lastTurn = this.time; } } if (this.time - (this.lastTurn || 0) > 0.15) this.turned = false; return p; }
@@ -133,7 +143,7 @@ export class Walk {
     const held = new Map(); s.addEventListener('selectstart', (e) => { const h = aim(e); held.set(e.inputSource, h); if (h !== null && h >= 0) { this.pressed = h; this.drawPanel(); } });
     s.addEventListener('select', (e) => { const h = held.has(e.inputSource) ? held.get(e.inputSource) : aim(e); if (h === null) return; if (h >= 0) this.buttons[h][1](); else this.go(1); });
     s.addEventListener('selectend', (e) => { held.delete(e.inputSource); this.pressed = -1; this.drawPanel(); }); s.addEventListener('squeeze', () => this.go(-1));
-    await this.renderer.xr.setSession(s); this.look = undefined; this.camera.rotation.set(0, 0, 0); this.plaque.visible = true; this.drawPanel(); this.replace(); this.onChange({ vr: true });
+    this.frames = []; this.was = undefined; this.slow = 0; this.renderer.xr.setFramebufferScaleFactor(this.light ? 0.85 : 1); await this.renderer.xr.setSession(s); this.lighten(this.light); this.look = undefined; this.camera.rotation.set(0, 0, 0); this.plaque.visible = true; this.drawPanel(); this.replace(); this.onChange({ vr: true });
   }
   replace() { for (const p of this.pages.values()) p.dispose(); this.pages.clear(); this.stream(true); }
   // ---- screen --------------------------------------------------------------------
