@@ -41,3 +41,7 @@ A world can list GLB files as `models: { name: 'stories/<slug>/models/file.glb' 
 ## Headsets
 
 Quest controllers and hands point with a ray. Apple Vision Pro gives a ray only while the visitor pinches, so there is no hover there. `enterVR` in `js/walk.js` handles both.
+
+## Weaker headsets
+
+Light mode (`lighten()` in `js/walk.js`) uses three lamps instead of six, draws fewer pixels and blurs the edge of the view more. A Quest 2 starts in it, and any headset that stays below its frame rate is switched to it. Add `?light` before the `#` in the address to see it on a computer. Keep each 3D model near 30,000 triangles or less, and avoid several in one view.
