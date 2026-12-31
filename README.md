@@ -34,6 +34,10 @@ Then open http://localhost:8000. A headset needs HTTPS, so test VR on the publis
 
 The narrator plays recordings from `stories/<slug>/audio/`, made with `tools/narrate.py`. Run it again after changing a story's text. A board whose text no longer matches its recording is read by the device's own voice, where it has one.
 
+## 3D models
+
+A world can list GLB files as `models: { name: 'stories/<slug>/models/file.glb' }`. Place a copy with `k.model(name, { x, y, z, ry, s })`, which returns the object so its named parts can be animated, or `null` if the file didn't load. Models are in metres, must not need a Draco or Meshopt decoder, and should keep metalness at 0.5 or less, because there is no environment map.
+
 ## Headsets
 
 Quest controllers and hands point with a ray. Apple Vision Pro gives a ray only while the visitor pinches, so there is no hover there. `enterVR` in `js/walk.js` handles both.

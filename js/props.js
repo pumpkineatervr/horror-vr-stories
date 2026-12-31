@@ -11,9 +11,11 @@ export function figure(k, { x = 0, y = 0, z = 0, ry = 0, s = 1, seated = false, 
   });
 }
 export function chalice(k, { x = 0, y = 0, z = 0, s = 1, glow = 0.5 } = {}) {
-  k.put('silver', lathe([[0, 0], [0.095, 0], [0.1, 0.012], [0.07, 0.035], [0.026, 0.07], [0.02, 0.13], [0.04, 0.155], [0.02, 0.18], [0.024, 0.2], [0.07, 0.235], [0.093, 0.29], [0.1, 0.4], [0.096, 0.4], [0.088, 0.29], [0.05, 0.245], [0, 0.24]], 28), { x, y, z, s, c: '#d9d6cc' });
-  k.put('metal', new THREE.TorusGeometry(0.1, 0.0022, 6, 30), { x, y: y + 0.372 * s, z, rx: Math.PI / 2, s, c: '#4a463c' });
-  if (glow) { k.glow(x, y + 0.3 * s, z, '#ffe9b8', 1.5 * s, glow); k.light(x, y + 0.7 * s, z, '#ffdf9e', 4 * s, 6); }
+  if (!k.model('graal', { x, y, z, s })) {
+    k.put('silver', lathe([[0, 0], [0.095, 0], [0.1, 0.012], [0.07, 0.035], [0.026, 0.07], [0.02, 0.13], [0.04, 0.155], [0.02, 0.18], [0.024, 0.2], [0.07, 0.235], [0.093, 0.29], [0.1, 0.4], [0.096, 0.4], [0.088, 0.29], [0.05, 0.245], [0, 0.24]], 28), { x, y, z, s, c: '#d9d6cc' });
+    k.put('metal', new THREE.TorusGeometry(0.1, 0.0022, 6, 30), { x, y: y + 0.372 * s, z, rx: Math.PI / 2, s, c: '#4a463c' });
+  }
+  if (glow) { k.glow(x, y + 0.3 * s, z, '#ffe9b8', 1.5 * s, glow); k.light(x, y + 0.7 * s, z, '#ffdf9e', 2.6 * s, 6); }
 }
 export function candle(k, x, y, z, h = 0.22, c = '#d8cfb4', lit = true) {
   k.cyl('flat', 0.018, 0.021, h, x, y + h / 2, z, { c, seg: 8 }); if (!lit) return;
