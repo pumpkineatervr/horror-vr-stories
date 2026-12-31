@@ -29,7 +29,7 @@ function shelves(k, s, hw, z, w, h = 2.5) {
 }
 function picture(k, s, hw, z, y = 1.95) { const w = k.r.r(0.5, 0.8), h = k.r.r(0.7, 1); k.box('metal', 0.05, h, w, s * (hw - 0.02), y, z, { c: '#6d5526' }); k.box('flat', 0.06, h - 0.13, w - 0.13, s * (hw - 0.025), y, z, { c: '#17120e' }); k.at(s * (hw - 0.058), y - h * 0.36, z, -s * PI / 2, () => { k.put('flat', new THREE.CircleGeometry(0.2, 18, 0, PI), { c: '#2a2019', s: [1, 1.3, 1] }); k.put('flat', new THREE.CircleGeometry(0.095, 18), { y: h * 0.42, z: 0.002, s: [0.9, 1.2, 1], c: '#5f4b38' }); }); }
 
-const sky = (key, top, mid, low, { moon = 1, stars = 1, cloud = 0.5, tint = '40,48,62' } = {}) => canvasTex('sky' + key, 1024, 512, (g, w, h) => {
+export const sky = (key, top, mid, low, { moon = 1, stars = 1, cloud = 0.5, tint = '40,48,62' } = {}) => canvasTex('sky' + key, 1024, 512, (g, w, h) => {
   const l = g.createLinearGradient(0, 0, 0, h * 0.56); l.addColorStop(0, top); l.addColorStop(0.65, mid); l.addColorStop(1, low); g.fillStyle = l; g.fillRect(0, 0, w, h); const r = rng(5);
   if (stars) for (let i = 0; i < 420; i++) { g.fillStyle = `rgba(230,235,255,${r() * 0.7})`; g.fillRect(r() * w, r() * h * 0.42, r() < 0.1 ? 1.8 : 1, 1); }
   if (moon) { const x = w * 0.75 + 74, y = h * 0.33, m = g.createRadialGradient(x, y, 6, x, y, 120); m.addColorStop(0, 'rgba(236,230,205,.9)'); m.addColorStop(0.08, 'rgba(220,214,190,.35)'); m.addColorStop(1, 'rgba(200,200,190,0)'); g.fillStyle = m; g.fillRect(x - 120, y - 120, 240, 240); g.fillStyle = '#f0ead2'; g.beginPath(); g.arc(x, y, 12, 0, 7); g.fill(); }
@@ -37,11 +37,11 @@ const sky = (key, top, mid, low, { moon = 1, stars = 1, cloud = 0.5, tint = '40,
 });
 
 let treeGeo = [];
-function trees(k, spots) {
+export function trees(k, spots) {
   if (!treeGeo.length) for (let n = 0; n < 3; n++) { const r = rng(40 + n), out = []; const up = new THREE.Vector3(0, 1, 0); const grow = (p, d, len, rad, dep) => { const e = p.clone().addScaledVector(d, len); const g = new THREE.CylinderGeometry(rad * 0.66, rad, len, dep > 3 ? 7 : 4, 1, true); g.translate(0, len / 2, 0); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(up, d)); g.translate(p.x, p.y, p.z); out.push(g); if (!dep) return; const m = dep > 3 ? 2 : 2 + (r() < 0.45 ? 1 : 0); for (let i = 0; i < m; i++) grow(e, d.clone().add(new THREE.Vector3(r.r(-1, 1), r.r(-0.25, 0.7), r.r(-1, 1)).multiplyScalar(0.72)).normalize(), len * r.r(0.62, 0.86), rad * 0.62, dep - 1); }; grow(new THREE.Vector3(), new THREE.Vector3(r.r(-0.1, 0.1), 1, r.r(-0.1, 0.1)).normalize(), 1.9, 0.2, 5); treeGeo.push(out); }
   for (const [x, z, s = 1] of spots) { const g = k.r.pick(treeGeo), ry = k.r() * 6; k.at(x, -0.1, z, ry, () => g.forEach((q) => k.put('grain', q, { s, c: '#3a342e' }))); k.shade(x, z, 1.4 * s, 1.4 * s); }
 }
-const mist = (k, L, c, o = 0.16) => { for (let i = 0; i < L / 3; i++) { const s = k.glow(k.r.r(-9, 9), k.r.r(0.2, 0.9), -k.r() * L, c, k.r.r(5, 9), o * 0.5); s.scale.y *= 0.28; k.anims.push([s, 'drift']); } };
+export const mist = (k, L, c, o = 0.16) => { for (let i = 0; i < L / 3; i++) { const s = k.glow(k.r.r(-9, 9), k.r.r(0.2, 0.9), -k.r() * L, c, k.r.r(5, 9), o * 0.5); s.scale.y *= 0.28; k.anims.push([s, 'drift']); } };
 function gaslight(k, x, z) { k.cyl('metal', 0.035, 0.06, 2.9, x, 1.45, z, { c: '#1b1e1d', seg: 10 }); k.cyl('metal', 0.1, 0.13, 0.3, x, 0.15, z, { c: '#1b1e1d' }); k.cyl('lit', 0.14, 0.09, 0.32, x, 3.08, z, { c: '#ffd890', seg: 6 }); k.cyl('metal', 0.02, 0.19, 0.16, x, 3.32, z, { c: '#1b1e1d', seg: 6 }); k.glow(x, 3.08, z, '#ffb55a', 3, 0.7); k.light(x * 0.8, 2.8, z, '#ffb35a', 13, 11); }
 
 const stained = (i) => canvasTex('stained' + i, 256, 512, (g, w, h) => {

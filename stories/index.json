@@ -9,6 +9,16 @@
       "cover": "img/war-in-heaven.jpg",
       "thumb": "img/war-in-heaven-door.jpg",
       "blurb": "A dead man lies under a desk in a London publisher’s office. In a country church, an old silver cup stands forgotten in a chest. Walk from one to the other, and read the story as you go."
+    },
+    {
+      "slug": "masque-of-the-red-death",
+      "title": "The Masque of the Red Death",
+      "author": "Edgar Allan Poe",
+      "year": 1842,
+      "world": "masque-of-the-red-death",
+      "cover": "img/masque-of-the-red-death.jpg",
+      "thumb": "img/masque-of-the-red-death-room.jpg",
+      "blurb": "A prince locks a thousand friends inside an abbey to outlast the plague, and gives a masked ball in seven coloured rooms. At midnight there is one guest too many. The complete tale, in Poe’s own words."
     }
   ]
 }

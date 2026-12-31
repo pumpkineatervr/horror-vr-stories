@@ -1,7 +1,7 @@
 // The front page, and the controls around a walk.
 const $ = (s) => document.querySelector(s), el = (t, p = {}, ...c) => { const e = Object.assign(document.createElement(t), p); e.append(...c); return e; };
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('hsvr-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('hsvr-' + k, JSON.stringify(v)); } catch {} } };
-const WORLDS = { 'war-in-heaven': () => import('./worlds/war-in-heaven.js') };
+const WORLDS = { 'war-in-heaven': () => import('./worlds/war-in-heaven.js'), 'masque-of-the-red-death': () => import('./worlds/masque-of-the-red-death.js') };
 let stories = [], walk = null, noteTimer; const texts = new Map();
 const load = async (s) => { if (!texts.has(s.slug)) { const r = await fetch(`stories/${s.slug}/story.json`); if (!r.ok) throw new Error('story ' + r.status); texts.set(s.slug, await r.json()); } return texts.get(s.slug); };
 

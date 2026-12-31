@@ -1,6 +1,6 @@
 # Haunt Story VR
 
-Classic horror books you can walk through, in a browser or a VR headset. Each story is a walkway through its own places, with large standing pages that tell the book in an abridged form of its own language. Lines in red are the author's exact words.
+Classic horror books you can walk through, in a browser or a VR headset. Each story is a walkway through its own places, with large standing pages that tell the book in an abridged form of its own language. Lines in red are the author's exact words. *The Masque of the Red Death* is short enough to be complete, so there every word is Poe's and red marks the key lines.
 
 The site is plain static files with no build step, made to be served by GitHub Pages.
 
