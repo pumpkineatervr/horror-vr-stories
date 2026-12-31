@@ -3,7 +3,7 @@
 // with maskers, then a third time behind the figure that came uninvited.
 import * as THREE from 'three';
 import { Kit, rng, lathe, canvasTex } from '../kit.js';
-import { mergeGeometries } from '../../vendor/three/BufferGeometryUtils.js';
+import { mergeGeometries } from '../../vendor/three/utils/BufferGeometryUtils.js';
 import { sky, trees, mist } from './war-in-heaven.js';
 
 const PI = Math.PI, HW = 4.4, SPRING = 3.3, RISE = 2.6, GOLD = '#d9a03a';
@@ -33,7 +33,7 @@ const shade = (k, x, z, w, d = w, ry = 0) => gather(k, 'shade', film(blot(), '#f
 // A group that can move on its own, built with the same tools and cleared with its room.
 function part(k, x, z, ry, fn) { const s = new Kit(k.r); fn(s); flush(s); s.finish(); s.group.position.set(x, 0, z); s.group.rotation.y = ry; k.group.add(s.group); k.own.push(s); for (const l of s.lights) { l.p.applyMatrix4(s.group.updateMatrix() || s.group.matrix); k.lights.push(l); } k.anims.push(...s.anims); return s.group; }
 // Runs fn before each drawing of a group. Frames are not tied to the walk's own clock.
-function live(group, fn) { let hook = group.children.find((c) => c.isMesh), last = 0; hook.frustumCulled = false; hook.onBeforeRender = (r, sc, cam) => { const t = now(), dt = Math.min(0.1, t - last); if (dt < 0.004) return; last = t; fn(t, dt, cam); }; }
+function live(group, fn) { let hook, last = 0; group.traverse((c) => { if (c.isMesh) hook ||= c; }); hook.frustumCulled = false; hook.onBeforeRender = (r, sc, cam) => { const t = now(), dt = Math.min(0.1, t - last); if (dt < 0.004) return; last = t; fn(t, dt, cam); }; }
 
 // ---- glass, hue and fire -------------------------------------------------------
 // Tracery and leaded panes, lit from the corridor behind by a brazier on a tripod.
@@ -132,6 +132,7 @@ const linen = () => canvasTex('shroud', 512, 1024, (g, w, h) => {
 const face = () => canvasTex('corpse', 256, 256, (g) => { const r = rng(4); g.fillStyle = '#b9b19c'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 300; i++) { g.fillStyle = `rgba(${r.r(110, 160) | 0},4,6,${r.r(0.4, 0.9)})`; g.beginPath(); g.arc(r() * 256, r.r(40, 200), r() ** 3 * 7 + 0.7, 0, 7); g.fill(); } });
 // Shroud, hood and mask. hollow leaves out the wearer, as the revellers found it.
 function redDeath(k, { hollow = false, lean = 0 } = {}) {
+  if (!hollow && k.model('figure')) { shade(k, 0, 0, 1.2); return; }
   const g = lathe([[0.4, 0], [0.37, 0.3], [0.29, 0.9], [0.23, 1.3], [0.27, 1.62], [0.22, 1.74], [0.1, 1.84]], 64), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(z, x), f = 1 + (Math.sin(a * 11) * 0.075 + Math.sin(a * 5 + y * 1.5) * 0.06) * (1 - y / 2.1); p.setXYZ(i, x * f + lean * (y / 2) ** 2, y, z * f * 0.8); } g.computeVertexNormals();
   const cloth = () => new THREE.MeshStandardMaterial({ map: linen(), roughness: 1, side: THREE.DoubleSide, emissive: '#2a2220', emissiveIntensity: 0.5 }), L = lean * 0.9; k.mesh(g, cloth());
   const hood = new THREE.SphereGeometry(0.215, 28, 16, PI / 2 + 0.72, 2 * PI - 1.44); hood.scale(0.92, 1.22, 1.08); k.mesh(hood, cloth(), L, 1.93, -0.015); k.put('black', new THREE.SphereGeometry(0.17, 14, 10), { x: L, y: 1.93, z: -0.045, s: [0.9, 1.2, 0.8] });
@@ -157,6 +158,7 @@ const dial = (h, m) => canvasTex(`dial${h}-${m}`, 512, 512, (g) => {
 });
 function ebony(k, x, z, ry, { h = 11, m = 0, stopped = false } = {}) {
   const c = '#1d1719'; k.shade(x, z, 2, 1.4, ry, 1); k.at(x, 0, z, ry, () => {
+    const made = k.model('clock', { s: 1.12 }); if (made) { made.getObjectByName('hour_hand').rotation.z = -(h + m / 60) * PI / 6; made.getObjectByName('minute_hand').rotation.z = -m * PI / 30; const pen = made.getObjectByName('pendulum'); if (!stopped) k.anims.push([pen, (o) => { o.rotation.z = Math.sin(now() * PI / 2) * 0.045; }]); k.light(0, 3.1, 1.9, '#ffb48a', stopped ? 6 : 9, 6.5); return; }
     k.box('grain', 1.6, 0.5, 0.8, 0, 0.25, 0, { c }); k.box('metal', 1.62, 0.05, 0.82, 0, 0.52, 0, { c: '#6d5022' }); for (const s of [-1, 1]) { k.box('grain', 0.22, 2.2, 0.62, s * 0.52, 1.62, 0, { c }); k.cyl('grain', 0.06, 0.06, 2.1, s * 0.68, 1.6, 0.3, { c: '#2a2022' }); for (const y of [0.6, 2.6]) k.cyl('metal', 0.085, 0.085, 0.08, s * 0.68, y, 0.3, { c: GOLD }); } k.box('black', 0.9, 2.2, 0.04, 0, 1.62, -0.26); k.box('grain', 1.26, 0.2, 0.62, 0, 0.63, 0, { c });
     k.box('grain', 1.6, 1.45, 0.78, 0, 3.42, 0, { c }); k.box('metal', 1.68, 0.06, 0.84, 0, 2.7, 0, { c: '#6d5022' }); k.box('grain', 1.76, 0.12, 0.88, 0, 4.18, 0, { c }); const f = lancet(1.5, 1.35); k.slab('grain', f, 0.5, { y: 4.2, c }); for (const s of [-1, 1]) k.put('grain', new THREE.ConeGeometry(0.12, 0.8, 6), { x: s * 0.76, y: 4.62, c }); k.put('metal', new THREE.TorusGeometry(0.62, 0.05, 8, 40), { y: 3.42, z: 0.4, c: GOLD });
     k.mesh(new THREE.CircleGeometry(0.61, 40), new THREE.MeshBasicMaterial({ map: dial(h, m), color: stopped ? '#8a7466' : '#e0cdb4', toneMapped: false }), 0, 3.42, 0.4); k.light(0, 3, 1.5, '#ff7a4a', stopped ? 4 : 8, 6);
@@ -207,7 +209,7 @@ const Z = {
   blackEnd: { hw: HW, fog: ['#070203', 0.042], amb: ['#7c3c38', '#0e0506', 0.55], sound: { dread: 0.7, clock: 0.5 }, build: suite('black', { bare: true, dark: 14, extra(k, L, st) {
     const [a, b] = st, o = -a.side; ebony(k, o * 2.9, a.z - 5.2, -o * 0.5, { h: 12, m: 4 }); part(k, o * 1.6, a.z - 3.9, -o * 0.35, (q) => redDeath(q, { hollow: true, lean: o * 0.12 })); masker(k, { x: o * 2.6, z: a.z - 3.4, ry: -o * 1.9, hue: '#7a2018', pose: 'point' }); masker(k, { x: o * 1.05, z: a.z - 4.9, ry: o * 0.6, hue: '#7a2018', pose: 'dance' });
     fallen(k, o * 1.95, a.z - 1.7, -o * 1.1, '#c9a040', '#7a1420'); k.at(o * 1.05, 0.02, a.z - 0.7, 0.7, () => { k.box('silver', 0.3, 0.008, 0.036, 0.08, 0.012, 0, { c: '#f2f0ea' }); k.box('metal', 0.02, 0.02, 0.13, -0.08, 0.014, 0, { c: GOLD }); k.cyl('metal', 0.013, 0.013, 0.12, -0.15, 0.014, 0, { rz: PI / 2, c: GOLD, seg: 8 }); }); k.glow(o * 1.05, 0.08, a.z - 0.7, '#ffd9c0', 0.5, 0.4); k.light(o * 1.4, 2.2, a.z - 0.6, '#ff8a6a', 9, 6);
-    if (b) { const q = -b.side; [[1.7, -1.5, 0.9], [2.8, -0.4, 2], [1.8, -4, -0.7], [-2.6, -3.4, 1.4], [3.2, -4, 0.2]].forEach(([x, z, r]) => fallen(k, q * x, b.z + z, r, '#7a2018')); k.light(q * 2, 2.6, b.z - 1.4, '#c83a28', 8, 8, 0.4); }
+    if (b) { const q = -b.side; [[1.7, -1.5, 0.9], [2.8, -0.4, 2], [1.8, -4, -0.7], [-2.6, -3.4, 1.4], [3.2, -4, 0.2]].forEach(([x, z, r]) => fallen(k, q * x, b.z + z, r, '#7a2018')); k.light(q * 2, 2.6, b.z - 1.4, '#a83226', 4, 7, 0.4); }
   } }) },
 };
 const PLAN = { 'the-red-death': 'land', 'prince-prospero': 'land', 'gates-of-iron': 'court', 'security-within': 'hall', 'imperial-suite': 'blue', 'stained-glass': 'purple', 'four-chambers': 'vista', 'black-velvet': 'vista', 'blood-tinted-panes': 'black', 'clock-of-ebony': 'black', 'the-chimes': 'black', 'magnificent-revel': 'blueRevel', grotesque: 'purpleRevel', 'multitude-of-dreams': 'greenRevel', 'the-night-wanes': 'orangeRevel', midnight: 'whiteRevel', 'a-masked-figure': 'violetRevel', 'no-jest': 'blueHush', 'the-stranger': 'blueHush', 'who-dares': 'blueHush', 'nameless-awe': 'blueHush', 'solemn-and-measured': 'passage', 'the-pursuit': 'passage', untenanted: 'blackEnd', dominion: 'blackEnd' };
@@ -219,6 +221,7 @@ for (const z of Object.values(Z)) { const build = z.build; z.build = (k, L, st) 
 
 export default {
   zones: Z,
+  models: { clock: 'stories/masque-of-the-red-death/models/ebony-clock.glb', figure: 'stories/masque-of-the-red-death/models/masked-figure.glb' },
   pick: (board, prev) => PLAN[board.id] || prev || 'black',
   door(k, from, to) {
     if (!from) { k.box('blocks', 30, 5.4, 0.5, 0, 2.7, 0.7, { c: '#4a3c38' }); return; }
